@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metal - Data · Nhập khẩu nhôm HS 7606, 2022–2026</title>
+<meta name="description" content="Tra cứu nhập khẩu nhôm tấm, lá, cuộn (HS 7606) vào Việt Nam 2022–09/2026 theo mác, doanh nghiệp và thị trường.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<style>
+:root{--cds-radius:8px;--cds-gap-sm:.6rem;--cds-gap-md:1rem;--cds-gap-lg:1.4rem;--cds-pad-xs:.3rem;--cds-pad-sm:.55rem;--cds-pad-md:.9rem;--cds-pad-lg:1.2rem;
+  --cds-font-size-caption:.76rem;--cds-font-size-body:.9rem;--cds-font-size-heading:1.05rem;--cds-font-size-title:1.55rem;
+  --cds-shadow-popover:0 10px 28px rgba(0,0,0,.45);--cds-dur-slow:.3s;--cds-ease-out:cubic-bezier(.2,.8,.2,1);--font-anthropic-sans:system-ui}
+html{background:#050E1A}
+body{margin:0;padding:clamp(0px,1.5vw,20px)}
+#dash-root{max-width:1440px;margin:0 auto}
+[hidden]{display:none !important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="app/dash.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<noscript><p style="color:#E8EEF6">Trang này cần bật JavaScript.</p></noscript>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500&display=swap');
+/* Layout: dark surface: navy ground, steel hairlines, blue signal, bronze highlight */
+#dash-root{--dash-gutter:0}
+.pmc{
+  --pmc-blue:#003366; --pmc-steel:#A7A9AC; --pmc-ink:#4D4D4D; --pmc-bronze:#C59A6D;
+  --sig:#4A9BFF; --sig-soft:rgba(74,155,255,.14); --glow:rgba(74,155,255,.35);
+  --c1:#4A9BFF; --c2:#C59A6D; --c3:#7FD3FF; --c4:#A7A9AC; --c5:#2F6DB5; --c6:#E6C79F; --c7:#6E7E96; --c8:#1E4E85;
+  --pmc-line:#E3B27A; --pmc-bar:#3B8BEB; --pmc-miss:rgba(167,169,172,.22);
+  --color-bg:#050E1A; --color-panel:#0B1A2C; --color-fg:#E8EEF6; --color-fg-muted:#8EA0B6; --color-border-line:#1C3350;
+  --cds-chart-grid:rgba(120,150,190,.14); --cds-chart-axis:#2A4566; --cds-surface-popover:#0F2238; --cds-border:#2A4A70; --cds-text-secondary:#8EA0B6;
+  --color-ok:#4FD1A5; --color-bad:#FF6B6B;
+  --f-display:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Roboto',var(--font-anthropic-sans),Arial,sans-serif;
+  --f-mono:'Roboto Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+  font-family:var(--f-body); color:var(--color-fg);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(74,155,255,.12), transparent 60%),
+    radial-gradient(800px 400px at -10% 30%, rgba(197,154,109,.07), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(120,160,210,.035) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(120,160,210,.035) 0 1px, transparent 1px 32px),
+    var(--color-bg);
+  border-radius:var(--cds-radius);
+  padding-block:clamp(14px,2.5vw,28px); padding-inline:clamp(14px,2.5vw,28px);
+  display:flex; flex-direction:column; gap:var(--cds-gap-lg);
+}
+.pmc *{box-sizing:border-box}
+.pmc-hero{position:relative; overflow:hidden; border-radius:var(--cds-radius); color:#F2F5F8; border:1px solid #1F3C5F; box-shadow:0 0 0 1px rgba(74,155,255,.08), 0 18px 40px -24px rgba(74,155,255,.45);
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 28px),
+    linear-gradient(125deg,#001a33 0%,#003366 55%,#0b4c84 100%);
+  padding:var(--cds-pad-lg) var(--cds-pad-lg); display:flex; flex-direction:column; gap:var(--cds-gap-sm)}
+.pmc-hero::after{content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border-radius:50%;
+  border:1px solid rgba(197,154,109,.45); box-shadow:0 0 0 28px rgba(197,154,109,.06), 0 0 0 56px rgba(197,154,109,.04)}
+.pmc-brand{font-family:var(--f-mono); font-size:var(--cds-font-size-caption); letter-spacing:.14em; text-transform:uppercase; color:#C59A6D; display:flex; gap:.6em; align-items:center; flex-wrap:wrap}
+.pmc-brand i{display:inline-block; width:.5em; height:.5em; border-radius:50%; background:#C59A6D; box-shadow:0 0 8px #C59A6D}
+.pmc-hero h1{font-family:var(--f-display); font-weight:700; font-size:clamp(1.6rem,4vw,2.6rem); text-shadow:0 0 24px rgba(74,155,255,.45); margin:0; letter-spacing:-.01em; text-wrap:balance; color:#fff}
+.pmc-hero p{margin:0; max-width:70ch; color:#C8D3DF; line-height:1.5}
+.pmc-hero .pmc-meta{font-family:var(--f-mono); font-size:var(--cds-font-size-caption); color:#A7A9AC; display:flex; flex-wrap:wrap; gap:.4em 1.2em}
+.pmc-tabs{display:flex; gap:.35rem; flex-wrap:wrap; padding:.3rem; background:rgba(11,26,44,.8); border:1px solid var(--color-border-line); border-radius:calc(var(--cds-radius) + 2px); width:fit-content; max-width:100%}
+.pmc-tab{font-family:var(--f-display); font-weight:600; font-size:var(--cds-font-size-body); background:none; border:1px solid transparent; color:var(--color-fg-muted);
+  padding:.5rem .95rem; cursor:pointer; border-radius:var(--cds-radius); transition:color .15s, background .15s}
+.pmc-tab:hover{color:var(--color-fg)}
+.pmc-tab[aria-selected="true"]{color:#fff; background:linear-gradient(180deg,rgba(74,155,255,.22),rgba(74,155,255,.08)); border-color:rgba(74,155,255,.45); box-shadow:inset 0 -2px 0 var(--pmc-bronze), 0 0 18px -6px var(--glow)}
+.pmc-tab:focus-visible,.pmc button:focus-visible,.pmc select:focus-visible,.pmc input:focus-visible{outline:2px solid var(--pmc-bronze); outline-offset:2px}
+.pmc-sec{display:flex; flex-direction:column; gap:var(--cds-gap-lg)}
+.pmc-filters{display:flex; flex-wrap:wrap; gap:var(--cds-gap-md); align-items:flex-end}
+.pmc-chips{display:flex; flex-wrap:wrap; gap:.4rem; align-items:flex-end}
+.pmc-chip{font:inherit; font-size:var(--cds-font-size-caption); color:var(--color-fg); background:#0E2340; border:1px solid #24426A; border-radius:999px; padding:.35rem .75rem; cursor:pointer}
+.pmc-chip:hover{border-color:var(--pmc-bronze)}
+.pmc input[type="number"]{min-width:5.5rem; width:6.5rem}
+.pmc-field{display:flex; flex-direction:column; gap:.3rem; min-width:0}
+.pmc-field label{font-family:var(--f-mono); font-size:var(--cds-font-size-caption); letter-spacing:.08em; text-transform:uppercase; color:var(--color-fg-muted)}
+.pmc select,.pmc input[type="search"],.pmc input[type="number"]{font:inherit; color:var(--color-fg); background:#081525; border:1px solid #24426A; box-shadow:inset 0 0 0 1px rgba(74,155,255,.06); border-radius:var(--cds-radius); padding:.45rem .6rem; min-width:9rem; max-width:100%}
+.pmc select.pmc-wide{min-width:16rem}
+.pmc-group{display:flex; flex-direction:column; gap:var(--cds-gap-sm)}
+.pmc-eyebrow{font-family:var(--f-mono); font-size:var(--cds-font-size-caption); letter-spacing:.12em; text-transform:uppercase; color:var(--color-fg-muted); display:flex; align-items:center; gap:.5em}
+.pmc-eyebrow::before{content:""; width:.45em; height:.45em; background:var(--pmc-bronze); transform:rotate(45deg); box-shadow:0 0 8px var(--pmc-bronze)}
+.pmc-eyebrow::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--color-border-line),transparent)}
+.pmc-kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr)); gap:var(--cds-gap-sm)}
+.pmc-kpi{position:relative; background:linear-gradient(160deg,#0E2238 0%,#0A1828 100%); border:1px solid var(--color-border-line); border-radius:var(--cds-radius); padding:var(--cds-pad-md); display:flex; flex-direction:column; gap:.35rem; min-width:0; overflow:hidden}
+.pmc-kpi::before{content:""; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg,transparent,var(--sig),var(--pmc-bronze),transparent); opacity:.8}
+.pmc-kpi::after{content:""; position:absolute; right:8px; top:8px; width:10px; height:10px; border-top:1px solid var(--pmc-steel); border-right:1px solid var(--pmc-steel); opacity:.5}
+.pmc-kpi .lb{font-family:var(--f-mono); letter-spacing:.06em; text-transform:uppercase; font-size:.68rem}
+.pmc-kpi .lb{font-size:var(--cds-font-size-caption); color:var(--color-fg-muted)}
+.pmc-kpi .vl{font-family:var(--f-display); font-weight:600; color:#fff; text-shadow:0 0 18px rgba(74,155,255,.35); font-size:var(--cds-font-size-title); font-variant-numeric:tabular-nums; line-height:1.1; overflow-wrap:anywhere}
+.pmc-kpi .vl small{font-family:var(--f-mono); font-weight:400; font-size:var(--cds-font-size-caption); color:var(--pmc-bronze); margin-left:.3em; text-shadow:none}
+.pmc-kpi .sub{font-family:var(--f-mono); font-size:var(--cds-font-size-caption); color:var(--color-fg-muted)}
+.pmc .pmc-kpi b{font-weight:inherit}
+.pmc-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:var(--cds-gap-md)}
+.pmc-grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:var(--cds-gap-md)}
+.pmc-card{position:relative; background:linear-gradient(180deg,rgba(14,34,56,.92),rgba(9,22,38,.92)); border:1px solid var(--color-border-line); border-radius:var(--cds-radius); box-shadow:0 12px 30px -22px rgba(0,0,0,.8); padding:var(--cds-pad-lg); display:flex; flex-direction:column; gap:var(--cds-gap-sm); min-width:0}
+.pmc-card h3{font-family:var(--f-display); font-weight:600; font-size:var(--cds-font-size-heading); margin:0; display:flex; align-items:center; gap:.55rem; color:#fff}
+.pmc-card h3::before{content:""; width:3px; height:1em; border-radius:2px; background:linear-gradient(180deg,var(--sig),var(--pmc-bronze)); box-shadow:0 0 8px var(--glow)}
+.pmc-card .note{margin:0; font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); line-height:1.45}
+.pmc-chart{position:relative; min-height:16rem; width:100%}
+.pmc-donut{position:relative; min-height:12rem; display:flex; flex-wrap:wrap; gap:var(--cds-gap-md); align-items:center}
+.pmc-donut svg{flex:0 0 auto}
+.pmc-leg{display:flex; flex-direction:column; gap:.3rem; flex:1 1 9rem; min-width:0; font-size:var(--cds-font-size-caption)}
+.pmc-leg div{display:grid; grid-template-columns:.7rem 1fr auto; gap:.45rem; align-items:center}
+.pmc-leg i{width:.7rem; height:.7rem; border-radius:2px}
+.pmc-leg span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pmc-leg em{font-style:normal; font-family:var(--f-mono); font-variant-numeric:tabular-nums; color:var(--color-fg-muted)}
+.pmc-tt{position:absolute; color:var(--color-fg); pointer-events:none; background:var(--cds-surface-popover); border:1px solid var(--cds-border); border-radius:var(--cds-radius); box-shadow:var(--cds-shadow-popover); padding:var(--cds-pad-xs) var(--cds-pad-sm); font-size:var(--cds-font-size-caption); line-height:1.45; z-index:3; white-space:nowrap}
+.pmc-tt .h{color:var(--cds-text-secondary); font-family:var(--f-mono)}
+.pmc-tbox{max-height:26rem; overflow:auto; border:1px solid var(--color-border-line); border-radius:var(--cds-radius); background:rgba(5,14,26,.55)}
+.pmc table{border-collapse:collapse; width:100%; font-size:var(--cds-font-size-caption); font-variant-numeric:tabular-nums}
+.pmc th{position:sticky; top:0; background:#0D1F34; text-align:left; font-family:var(--f-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; font-weight:500; color:var(--color-fg-muted); padding:.5rem .6rem; border-bottom:1px solid var(--color-border-line); white-space:nowrap; z-index:1}
+.pmc th.r,.pmc td.r{text-align:right}
+.pmc th button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+.pmc th[aria-sort="descending"] button::after{content:" ↓"; color:var(--pmc-bronze)}
+.pmc th[aria-sort="ascending"] button::after{content:" ↑"; color:var(--pmc-bronze)}
+.pmc td{padding:.42rem .6rem; border-bottom:1px solid rgba(28,51,80,.7); vertical-align:top}
+.pmc tbody tr:nth-child(even) td{background:rgba(74,155,255,.025)}
+.pmc td.wrap{min-width:14rem; max-width:24rem}
+.pmc td.mono{font-family:var(--f-mono)}
+.pmc tr.click{cursor:pointer}
+.pmc tr.click:hover td{background:rgba(74,155,255,.10)}
+.pmc tr.on td{background:rgba(197,154,109,.16)}
+.pmc tr.on td:first-child{box-shadow:inset 2px 0 0 var(--pmc-bronze)}
+.pmc .cbar{display:flex; align-items:center; gap:.4rem; justify-content:flex-end}
+.pmc .cbar s{display:inline-block; height:.4rem; border-radius:2px; background:linear-gradient(90deg,#1E4E85,var(--sig)); text-decoration:none}
+.pmc .pos{color:var(--color-ok)} .pmc .neg{color:var(--color-bad)}
+.pmc .tag{display:inline-block; font-family:var(--f-mono); font-size:.7rem; padding:.05rem .35rem; border-radius:3px; border:1px solid var(--color-border-line); color:var(--color-fg-muted)}
+.pmc .tag.pmcself{border-color:var(--pmc-bronze); color:var(--pmc-bronze)}
+.pmc-prof{display:flex; min-width:0; flex-wrap:wrap; align-items:baseline; gap:.4rem 1rem}
+.pmc-prof h2{font-family:var(--f-display); font-weight:700; font-size:var(--cds-font-size-title); margin:0; text-wrap:balance; color:#fff; text-shadow:0 0 18px rgba(74,155,255,.3)}
+.pmc td.nw{white-space:nowrap}
+.pmc td .mst{font-family:var(--f-mono); color:var(--color-fg-muted); font-size:var(--cds-font-size-caption)}
+.pmc-prof .mst{font-family:var(--f-mono); color:var(--color-fg-muted); font-size:var(--cds-font-size-caption); overflow-wrap:anywhere}
+.pmc-prof .mst b{color:var(--color-fg); font-weight:500}
+.pmc-notes{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:var(--cds-gap-md)}
+.pmc-notes p,.pmc-notes li{line-height:1.55; max-width:68ch}
+.pmc-notes ul{margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:.3rem}
+.pmc-miss{display:inline-flex; align-items:center; gap:.35rem; font-family:var(--f-mono); font-size:var(--cds-font-size-caption); color:var(--color-fg-muted)}
+.pmc-miss i{width:.8rem; height:.8rem; background:repeating-linear-gradient(45deg,var(--pmc-steel) 0 2px,transparent 2px 5px); border:1px solid var(--pmc-steel)}
+.pmc .legrow{display:flex; flex-wrap:wrap; gap:.4rem 1rem; font-size:var(--cds-font-size-caption); color:var(--color-fg-muted)}
+.pmc .legrow span{display:inline-flex; align-items:center; gap:.35rem}
+.pmc .legrow i{display:inline-block; width:.8rem; height:.5rem; border-radius:2px}
+.pmc .legrow i.ln{height:2px}
+[data-dash-source-state=refreshing]{opacity:.5; transition:opacity var(--cds-dur-slow)}
+[data-dash-source-state=empty]{color:transparent}
+.pmc .fail{display:flex; align-items:center; justify-content:center; gap:.4rem; min-height:inherit; color:var(--color-fg-muted); font-size:var(--cds-font-size-caption)}
+.pmc .fail::before{content:""; width:.375rem; height:.375rem; border-radius:50%; background:var(--color-bad)}
+@media (prefers-reduced-motion: no-preference){ .pmc-chart svg,.pmc-donut svg{animation:pmcIn var(--cds-dur-slow) var(--cds-ease-out)} }
+.pmc-tbox{overscroll-behavior:contain}
+.pmc-leg em{color:#C9D5E3}
+@keyframes pmcIn{from{opacity:.4} to{opacity:1}}
+/* Smooth browsing */
+.pmc{background:radial-gradient(1200px 500px at 85% -10%, rgba(74,155,255,.12), transparent 60%), var(--color-bg)}
+.pmc-card{box-shadow:none}
+.pmc-kpi .vl,.pmc-prof h2{text-shadow:none}
+.pmc-tabs{position:sticky; top:0; z-index:6; background:#0B1A2C}
+.pmc.busy .pmc-tabs{border-color:var(--pmc-bronze)}
+.pmc.busy .pmc-tabs::after{content:"Đang lọc…"; align-self:center; padding:0 .5rem; font-family:var(--f-mono); font-size:var(--cds-font-size-caption); color:var(--pmc-bronze)}
+.pmc.busy,.pmc.busy *{cursor:progress}
+.pmc-tbox{max-height:min(34rem,70vh); -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:#2F6DB5 transparent}
+.pmc-tab,.pmc-chip,.pmc-up{transition:background-color .12s, border-color .12s, color .12s, transform .08s}
+.pmc-tab:active,.pmc-chip:active,.pmc-up:active{transform:scale(.96)}
+.pmc-chip{padding:.5rem .9rem; touch-action:manipulation}
+.pmc-chip[aria-pressed="true"]{background:var(--pmc-bronze); border-color:var(--pmc-bronze); color:#081525; font-weight:500}
+.pmc select,.pmc input{min-height:2.4rem; touch-action:manipulation}
+.pmc tr.click td{transition:background-color .1s}
+.pmc tr.click:active td{background:rgba(197,154,109,.28)}
+.pmc td{font-size:.84rem; line-height:1.4}
+#lo-dn td:first-child,#dn-list td:first-child{position:sticky; left:0; background:#0A1828; z-index:1; min-width:12rem; max-width:18rem}
+#lo-dn th:first-child,#dn-list th:first-child{left:0; z-index:2}
+#lo-dn tr.on td:first-child,#dn-list tr.on td:first-child{background:#2A2A2E}
+#lo-dn tr.click:hover td:first-child,#dn-list tr.click:hover td:first-child{background:#132B4A}
+.pmc-up{position:sticky; bottom:.75rem; align-self:flex-end; z-index:5; font:inherit; font-size:var(--cds-font-size-caption); color:var(--color-fg); background:#0E2340; border:1px solid var(--pmc-bronze); border-radius:999px; padding:.5rem .9rem; cursor:pointer}
+@media (prefers-reduced-motion: no-preference){ .pmc-chart svg,.pmc-donut svg{animation-duration:.15s} }
+</style>
+
+<div class="pmc" id="pmc">
+  <header class="pmc-hero" id="top">
+    <div class="pmc-brand"><i></i>Aluminium import radar · HS 7606</div>
+    <h1>Metal - Data</h1>
+    <p>Tra nhanh ai trong nước vừa nhập một mác nhôm, giá bao nhiêu, mua của ai; và xem hồ sơ từng doanh nghiệp theo sản lượng, đơn giá, tần suất, mác, quy cách, nhà cung cấp, cảng.</p>
+    <div class="pmc-meta"><span>Nguồn: tờ khai hải quan 01/2022 đến 09/2026</span><span>Thiếu dữ liệu: T5/2025, T5 và T6/2026</span><span>Đơn giá: USD/kg, chỉ tính trên dòng khai theo kg</span></div>
+  </header>
+
+  <nav class="pmc-tabs" role="tablist" aria-label="Trang">
+    <button class="pmc-tab" role="tab" id="tabbtn-lo" data-tab-btn="lo" aria-selected="false">Tìm hàng theo tháng</button>
+    <button class="pmc-tab" role="tab" id="tabbtn-mac" data-tab-btn="mac" aria-selected="true">Tra cứu theo mác</button>
+    <button class="pmc-tab" role="tab" id="tabbtn-dn" data-tab-btn="dn" aria-selected="false">Hồ sơ doanh nghiệp</button>
+    <button class="pmc-tab" role="tab" id="tabbtn-tt" data-tab-btn="tt" aria-selected="false">Toàn thị trường</button>
+    <button class="pmc-tab" role="tab" id="tabbtn-cach-doc" data-tab-btn="cach-doc" aria-selected="false">Cách đọc số liệu</button>
+  </nav>
+
+  <!-- ===================== TAB 0: TÌM HÀNG THEO THÁNG ===================== -->
+  <section class="pmc-sec" id="lo" hidden data-tab="lo">
+    <div class="pmc-card" id="lo-loc"><h3>Khách hỏi hàng gì</h3>
+      <p class="note">Chọn mác, temper, độ dày và khoảng tháng. Danh sách bên dưới là các DN đã nhập đúng loại đó trong khoảng tháng chọn, xếp theo lần nhập gần nhất. Dữ liệu có tới tháng 09/2026, thiếu T5/2025 và T5–T6/2026. Chỉ gồm dòng hàng đọc được mác trong mô tả (khoảng một nửa số dòng), nên một số lô thật có thể không hiện. Để trống ô độ dày nếu muốn xem mọi độ dày.</p>
+      <div class="pmc-filters">
+        <div class="pmc-field"><label for="f-lm">Mác</label><select id="f-lm" data-draw="sellm" data-source="lo_2026"></select></div>
+        <div class="pmc-field"><label for="f-tp">Temper</label><select id="f-tp" data-draw="seltp" data-source="lo_2026"></select></div>
+        <div class="pmc-field"><label for="f-d1">Dày từ (mm)</label><input id="f-d1" type="number" step="0.01" min="0" data-param="d1" placeholder="vd 2"></div>
+        <div class="pmc-field"><label for="f-d2">đến (mm)</label><input id="f-d2" type="number" step="0.01" min="0" data-param="d2" placeholder="vd 2"></div>
+        <div class="pmc-field"><label for="f-m1">Từ tháng</label><select id="f-m1" class="lo-month" data-param="m1" data-draw="lomonth"></select></div>
+        <div class="pmc-field"><label for="f-m2">Đến tháng</label><select id="f-m2" class="lo-month" data-param="m2" data-draw="lomonth"></select></div>
+        <div class="pmc-field"><label for="f-llh">Loại hình</label>
+          <select id="f-llh" data-param="llh">
+            <option value="Tất cả">Tất cả loại hình</option><option value="Kinh doanh">Kinh doanh</option><option value="DN chế xuất">Doanh nghiệp chế xuất</option><option value="Gia công">Gia công</option><option value="Tạo TSCĐ">Tạo TSCĐ</option><option value="SX xuất khẩu">Sản xuất xuất khẩu</option><option value="Khác">Khác</option>
+          </select></div>
+      </div>
+      <div class="pmc-chips" id="lo-nhanh">
+        <button type="button" class="pmc-chip" data-last="1">Tháng gần nhất</button>
+        <button type="button" class="pmc-chip" data-last="2">2 tháng gần nhất</button>
+        <button type="button" class="pmc-chip" data-last="3">3 tháng</button>
+        <button type="button" class="pmc-chip" data-last="6">6 tháng</button>
+        <button type="button" class="pmc-chip" data-last="12">12 tháng</button>
+        <button type="button" class="pmc-chip" data-last="0">Toàn bộ 2022–2026</button>
+      </div>
+    </div>
+
+    <div class="pmc-group" id="lo-tong">
+      <div class="pmc-eyebrow">Trong khoảng đã chọn</div>
+      <div class="pmc-kpis">
+        <div class="pmc-kpi"><span class="lb">Số DN đã nhập</span><span class="vl"><b data-draw="klo" data-source="lo_2026" data-k="dn">—</b><small>DN</small></span><span class="sub">Đếm theo mã số thuế</span></div>
+        <div class="pmc-kpi"><span class="lb">Khối lượng</span><span class="vl"><b data-draw="klo" data-source="lo_2026" data-k="tan">—</b><small>tấn</small></span><span class="sub">Chỉ dòng khai theo kg, tấn</span></div>
+        <div class="pmc-kpi"><span class="lb">Giá bình quân</span><span class="vl"><b data-draw="klo" data-source="lo_2026" data-k="gia">—</b><small>USD/kg</small></span><span class="sub">Tổng USD chia tổng kg</span></div>
+        <div class="pmc-kpi"><span class="lb">Số tờ khai</span><span class="vl"><b data-draw="klo" data-source="lo_2026" data-k="tk">—</b></span><span class="sub">Lần nhập cuối <b data-draw="klo" data-source="lo_2026" data-k="ngay">—</b></span></div>
+      </div>
+    </div>
+
+    <div class="pmc-card" id="lo-dn"><h3>Ai đã nhập hàng này</h3>
+      <p class="note">Gộp theo DN. Lần cuối mới nhất đứng đầu. Cột "Tháng có nhập" để thấy nhịp nhập. Bấm một dòng để xem chi tiết từng tháng của DN đó ở bảng dưới.</p>
+      <div class="pmc-tbox"><table data-source="lo_2026" data-row-key="mst">
+        <thead><tr><th data-field="ten">Doanh nghiệp</th><th data-field="ngay">Lần cuối</th><th data-field="thang">Tháng có nhập</th><th data-field="tan" class="r">Tấn</th><th data-field="gia" class="r">USD/kg</th><th data-field="tk" class="r">Tờ khai</th><th data-field="tp">Temper</th><th data-field="day">Dày mm</th><th data-field="qc">Quy cách</th><th data-field="ncc">Nhà cung cấp</th><th data-field="xx">Xuất xứ</th><th data-field="lh">Loại hình</th></tr></thead>
+        <tbody data-draw="lodn" data-source="lo_2026"></tbody>
+      </table></div>
+    </div>
+
+    <div class="pmc-card" id="lo-chi-tiet"><h3>Chi tiết theo tháng</h3>
+      <p class="note"><span class="lo-note-all">Mỗi dòng là một DN trong một tháng, với một temper và một độ dày. Mới nhất ở trên, tối đa 500 dòng.</span><span class="lo-note-one" hidden>Đang xem riêng <b data-draw="lonote" data-source="dn_lien_he">—</b>. Bấm lại dòng đó ở bảng trên để xem tất cả DN.</span></p>
+      <div class="pmc-tbox"><table data-source="lo_2026" data-row-key="id">
+        <thead><tr><th data-field="thang">Tháng</th><th data-field="ngay">Ngày cuối</th><th data-field="mst">Doanh nghiệp</th><th data-field="tp">Temper</th><th data-field="day" class="r">Dày mm</th><th data-field="qc">Quy cách</th><th data-field="tan" class="r">Tấn</th><th data-field="sl_khac">Khai theo cái/tấm</th><th data-field="gia" class="r">USD/kg</th><th data-field="tk" class="r">Tờ khai</th><th data-field="ncc">Nhà cung cấp</th><th data-field="xx">Xuất xứ</th><th data-field="lh">Loại hình</th></tr></thead>
+        <tbody data-draw="lodet" data-source="lo_2026"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 1: MÁC ===================== -->
+  <section class="pmc-sec" id="mac" data-tab="mac">
+    <div class="pmc-filters">
+      <div class="pmc-field"><label for="f-mac">Mác nhôm</label>
+        <select id="f-mac" data-draw="selmac" data-source="mac_tong_hop" aria-label="Mác nhôm"></select></div>
+      <div class="pmc-field"><label for="f-ky">Kỳ</label>
+        <select id="f-ky" class="ctl-ky" data-param="ky">
+          <option value="12T">12 tháng gần nhất (10/2025 – 09/2026)</option>
+          <option value="2026">Năm 2026 (T1–T9)</option>
+          <option value="2025">Năm 2025</option>
+          <option value="2024">Năm 2024</option>
+          <option value="2023">Năm 2023</option>
+          <option value="2022">Năm 2022</option>
+          <option value="Tất cả">Toàn bộ 2022 – 2026</option>
+        </select></div>
+      <div class="pmc-field"><label for="f-lh">Loại hình nhập</label>
+        <select id="f-lh" data-param="lh">
+          <option value="Tất cả">Tất cả loại hình</option>
+          <option value="Kinh doanh">Kinh doanh (thương mại, sản xuất trong nước)</option>
+          <option value="DN chế xuất">Doanh nghiệp chế xuất</option>
+          <option value="Gia công">Gia công cho nước ngoài</option>
+          <option value="Tạo TSCĐ">Tạo tài sản cố định</option>
+          <option value="SX xuất khẩu">Sản xuất xuất khẩu</option>
+          <option value="Khác">Khác</option>
+        </select></div>
+      <div class="pmc-field"><label for="f-sz">Độ dày (mm)</label>
+        <select id="f-sz" data-param="sz"><option value="Tất cả">Mọi độ dày</option><option value="≤0,5">≤ 0,5 mm</option><option value="0,5–1">0,5 – 1 mm</option><option value="1–2">1 – 2 mm</option><option value="2–3">2 – 3 mm</option><option value="3–6">3 – 6 mm</option><option value="6–10">6 – 10 mm</option><option value="10–20">10 – 20 mm</option><option value="20–50">20 – 50 mm</option><option value="50–100">50 – 100 mm</option><option value=">100">> 100 mm</option><option value="Chưa rõ">Chưa rõ độ dày</option></select></div>
+    </div>
+
+    <div class="pmc-grid" id="mac-size">
+      <div class="pmc-card" id="mac-size-phan-bo"><h3>Mác này nhập ở độ dày nào</h3>
+        <p class="note">Theo kỳ đang chọn, mọi loại hình. Độ dày lấy kích thước nhỏ nhất trong mô tả. Bấm một dòng để xem ai nhập độ dày đó.</p>
+        <div class="pmc-tbox"><table data-source="mac_size" data-row-key="key,size">
+          <thead><tr><th data-field="size">Độ dày mm</th><th data-field="tan" class="r">Tấn</th><th data-field="usd" class="r">Giá trị</th><th data-field="gia" class="r">USD/kg</th><th data-field="so_dn" class="r">Số DN</th><th data-field="so_to_khai" class="r">Tờ khai</th></tr></thead>
+          <tbody data-draw="tbl" data-ds="mac_size" data-filter="mac2" data-order="thu_tu" data-keys="key,size" data-cols="size:mono,tan:n1:bar,usd:usd:bar,gia:n2,so_dn:n0,so_to_khai:n0" data-click="sz"></tbody>
+        </table></div>
+      </div>
+      <div class="pmc-card" id="mac-size-dn"><h3>Ai nhập mác và độ dày này</h3>
+        <p class="note">20 DN lớn nhất theo giá trị, mọi loại hình (cột cuối cho biết là thương mại hay nhà máy). Quy cách là 3 kiểu hay gặp nhất. Bấm tên để mở hồ sơ DN.</p>
+        <div class="pmc-tbox"><table data-source="mac_size_dn" data-row-key="key,mst">
+          <thead><tr><th data-field="ten">Doanh nghiệp</th><th data-field="tan" class="r">Tấn</th><th data-field="usd" class="r">Giá trị</th><th data-field="gia" class="r">USD/kg</th><th data-field="so_to_khai" class="r">Tờ khai</th><th data-field="lan_cuoi">Lần cuối</th><th data-field="day_khoang">Dày mm</th><th data-field="quy_cach">Quy cách hay gặp</th><th data-field="trang_thai">Temper</th><th data-field="ncc">Nhà cung cấp chính</th><th data-field="xuat_xu">Xuất xứ</th><th data-field="lh_chinh">Loại hình</th></tr></thead>
+          <tbody data-draw="tbl" data-ds="mac_size_dn" data-filter="macsz" data-keys="key,mst" data-cols="ten:wrap,tan:n1:bar,usd:usd,gia:n2,so_to_khai:n0,lan_cuoi:mono,day_khoang:mono,quy_cach:mono,trang_thai:t,ncc:wrap,xuat_xu:t,lh_chinh:tag" data-click="dn"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="pmc-group" id="mac-tong">
+      <div class="pmc-eyebrow">Tổng trong kỳ</div>
+      <div class="pmc-kpis">
+        <div class="pmc-kpi"><span class="lb">Khối lượng nhập</span><span class="vl"><b data-draw="kmac" data-source="mac_tong_hop" data-field="tong_tan" data-fmt="n1">—</b><small>tấn</small></span><span class="sub">Chỉ dòng khai theo kg, tấn, gam</span></div>
+        <div class="pmc-kpi"><span class="lb">Giá trị nhập</span><span class="vl"><b data-draw="kmac" data-source="mac_tong_hop" data-field="tong_usd" data-fmt="usd">—</b></span><span class="sub">Gồm cả dòng khai theo cái, tấm</span></div>
+        <div class="pmc-kpi"><span class="lb">Số doanh nghiệp nhập</span><span class="vl"><b data-draw="kmac" data-source="mac_tong_hop" data-field="so_dn" data-fmt="n0">—</b><small>DN</small></span><span class="sub">Đếm theo mã số thuế</span></div>
+        <div class="pmc-kpi"><span class="lb">Số tờ khai</span><span class="vl"><b data-draw="kmac" data-source="mac_tong_hop" data-field="so_to_khai" data-fmt="n0">—</b></span><span class="sub"><b data-draw="kmac" data-source="mac_tong_hop" data-field="so_dong" data-fmt="n0">—</b> dòng hàng</span></div>
+      </div>
+    </div>
+    <div class="pmc-group" id="mac-tb">
+      <div class="pmc-eyebrow">Trung bình</div>
+      <div class="pmc-kpis">
+        <div class="pmc-kpi"><span class="lb">Giá bình quân gia quyền</span><span class="vl"><b data-draw="kmac" data-source="mac_tong_hop" data-field="gia_tb" data-fmt="n2">—</b><small>USD/kg</small></span><span class="sub">Tổng USD chia tổng kg</span></div>
+        <div class="pmc-kpi"><span class="lb">Giá trung vị mỗi dòng</span><span class="vl"><b data-draw="kmac" data-source="mac_tong_hop" data-field="gia_trung_vi" data-fmt="n2">—</b><small>USD/kg</small></span><span class="sub">Khoảng 80% giữa: <b data-draw="kmac" data-source="mac_tong_hop" data-field="gia_p10" data-fmt="n2">—</b> – <b data-draw="kmac" data-source="mac_tong_hop" data-field="gia_p90" data-fmt="n2">—</b></span></div>
+        <div class="pmc-kpi"><span class="lb">Khối lượng mỗi tờ khai</span><span class="vl"><b data-draw="kmac" data-source="mac_tong_hop" data-field="tan_tb_to_khai" data-fmt="n2">—</b><small>tấn</small></span><span class="sub">Cỡ lô điển hình</span></div>
+        <div class="pmc-kpi"><span class="lb">Nhập mỗi tháng</span><span class="vl"><b data-draw="kmac" data-source="mac_tong_hop" data-field="tan_tb_thang" data-fmt="n1">—</b><small>tấn/tháng</small></span><span class="sub"><b data-draw="kmac" data-source="mac_tong_hop" data-field="usd_tb_thang" data-fmt="usd">—</b> mỗi tháng</span></div>
+      </div>
+    </div>
+
+    <div class="pmc-grid3" id="mac-co-cau">
+      <div class="pmc-card" id="mac-pie-xuat-xu"><h3>Xuất xứ</h3><p class="note">Tỷ trọng theo giá trị USD, 5 nước lớn nhất.</p>
+        <div class="pmc-donut" data-draw="donut" data-source="mac_xuat_xu" data-filter="mac3" data-label="xuat_xu" data-val="usd"></div></div>
+      <div class="pmc-card" id="mac-pie-loai-hinh"><h3>Loại hình nhập</h3><p class="note">Ai đang dùng mác này: kinh doanh hay nhà máy chế xuất, gia công.</p>
+        <div class="pmc-donut" data-draw="donut" data-source="mac_loai_hinh" data-filter="mac2" data-label="loai_hinh" data-val="usd"></div></div>
+      <div class="pmc-card" id="mac-pie-trang-thai"><h3>Trạng thái (temper)</h3><p class="note">Tách từ mô tả hàng. "Chưa rõ" là dòng không ghi temper.</p>
+        <div class="pmc-donut" data-draw="donut" data-source="mac_trang_thai" data-filter="mac3" data-label="trang_thai" data-val="usd"></div></div>
+    </div>
+
+    <div class="pmc-card" id="mac-theo-thang"><h3>Khối lượng và giá theo tháng</h3>
+      <p class="note">Cột: tấn nhập. Đường: giá bình quân USD/kg. Ô gạch chéo là tháng không có dữ liệu.</p>
+      <div class="legrow"><span><i style="background:var(--pmc-bar)"></i>Tấn</span><span><i class="ln" style="background:var(--pmc-line)"></i>Giá USD/kg</span><span class="pmc-miss"><i></i>Thiếu dữ liệu</span></div>
+      <div class="pmc-chart" data-draw="combo" data-source="mac_theo_thang" data-filter="mac"></div>
+    </div>
+
+    <div class="pmc-grid">
+      <div class="pmc-card" id="mac-top-dn"><h3>Doanh nghiệp nhập nhiều nhất</h3>
+        <p class="note">25 DN lớn nhất theo giá trị. Bấm vào một dòng để mở hồ sơ DN. Hồ sơ chi tiết có cho 250 DN nhập kinh doanh lớn nhất.</p>
+        <div class="pmc-tbox"><table data-source="mac_doanh_nghiep" data-row-key="key,mst">
+          <thead><tr><th data-field="ten">Doanh nghiệp</th><th data-field="tan" class="r">Tấn</th><th data-field="usd" class="r">Giá trị</th><th data-field="gia" class="r">USD/kg</th><th data-field="so_to_khai" class="r">Tờ khai</th><th data-field="lan_cuoi">Lần cuối</th><th data-field="lh_chinh">Loại hình</th></tr></thead>
+          <tbody data-draw="tbl" data-ds="mac_doanh_nghiep" data-filter="mac3" data-keys="key,mst" data-cols="ten:wrap,tan:n1:bar,usd:usd,gia:n2,so_to_khai:n0,lan_cuoi:mono,lh_chinh:tag" data-click="dn"></tbody>
+        </table></div>
+      </div>
+      <div class="pmc-card" id="mac-top-ncc"><h3>Nhà cung cấp nước ngoài</h3>
+        <p class="note">10 nhà xuất khẩu lớn nhất cho mác này, kèm số DN Việt Nam đang mua.</p>
+        <div class="pmc-tbox"><table data-source="mac_nha_cung_cap" data-row-key="key,nha_cung_cap">
+          <thead><tr><th data-field="nha_cung_cap">Nhà cung cấp</th><th data-field="xuat_xu">Xuất xứ</th><th data-field="tan" class="r">Tấn</th><th data-field="usd" class="r">Giá trị</th><th data-field="so_dn" class="r">Số DN mua</th></tr></thead>
+          <tbody data-draw="tbl" data-ds="mac_nha_cung_cap" data-filter="mac3" data-keys="key,nha_cung_cap" data-cols="nha_cung_cap:wrap,xuat_xu:t,tan:n1:bar,usd:usd,so_dn:n0"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="pmc-card" id="mac-lo-gan-nhat"><h3>Lô nhập gần nhất</h3>
+      <p class="note">250 dòng hàng mới nhất của mác đang chọn, lọc theo loại hình và độ dày ở trên. Gõ để lọc theo tên DN, độ dày, quy cách, temper hoặc nhà cung cấp.</p>
+      <div class="pmc-filters"><div class="pmc-field"><label for="f-q">Tìm trong lô</label><input id="f-q" type="search" data-param="q" placeholder="vd: H116, 10x, GARMCO" autocomplete="off"></div></div>
+      <div class="pmc-tbox"><table data-source="mac_lo_gan_nhat" data-row-key="id">
+        <thead><tr><th data-field="ngay">Ngày</th><th data-field="ten">Doanh nghiệp</th><th data-field="trang_thai">Temper</th><th data-field="day_mm" class="r">Dày mm</th><th data-field="quy_cach">Quy cách</th><th data-field="kg" class="r">Kg</th><th data-field="gia_usd_kg" class="r">USD/kg</th><th data-field="tri_gia_usd" class="r">Trị giá</th><th data-field="nha_cung_cap">Nhà cung cấp</th><th data-field="xuat_xu">Xuất xứ</th><th data-field="cang_do">Cảng dỡ</th><th data-field="loai_hinh">Loại hình</th></tr></thead>
+        <tbody data-draw="tbl" data-ds="mac_lo_gan_nhat" data-filter="recent" data-keys="id" data-cols="ngay:mono,ten:wrap,trang_thai:t,day_mm:n2,quy_cach:mono,kg:n0,gia_usd_kg:n2,tri_gia_usd:usd,nha_cung_cap:wrap,xuat_xu:t,cang_do:t,loai_hinh:tag" data-click="dn"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2: DOANH NGHIỆP ===================== -->
+  <section class="pmc-sec" id="dn" hidden data-tab="dn">
+    <div class="pmc-card" id="dn-xep-hang"><h3>Danh sách doanh nghiệp nhập kinh doanh</h3>
+      <p class="note">250 doanh nghiệp có giá trị nhập theo loại hình kinh doanh lớn nhất 2022–2026. Tăng trưởng so sánh cùng 7 tháng có dữ liệu (T1–T4, T7–T9) năm 2026 với 2025. Bấm vào một dòng để xem hồ sơ.</p>
+      <div class="pmc-filters"><div class="pmc-field"><label for="f-dq">Tìm doanh nghiệp</label><input id="f-dq" type="search" data-param="dq" placeholder="Tên, MST, mác, nhà cung cấp" autocomplete="off"></div></div>
+      <div class="pmc-tbox"><table data-source="dn_danh_sach" data-row-key="mst" id="dn-list">
+        <thead><tr>
+          <th data-field="ten"><button data-sort="ten">Doanh nghiệp</button></th>
+          <th data-field="tan_12t" class="r"><button data-sort="tan_12t">Tấn 12T</button></th>
+          <th data-field="usd_12t" class="r"><button data-sort="usd_12t">Giá trị 12T</button></th>
+          <th data-field="gia_12t" class="r"><button data-sort="gia_12t">USD/kg</button></th>
+          <th data-field="tang_truong" class="r"><button data-sort="tang_truong">2026 vs 2025</button></th>
+          <th data-field="so_thang_co_nhap_12t" class="r"><button data-sort="so_thang_co_nhap_12t">Tháng có nhập</button></th>
+          <th data-field="ngay_giua_2_lan_12t" class="r"><button data-sort="ngay_giua_2_lan_12t">Ngày/lần nhập</button></th>
+          <th data-field="mac_chinh"><button data-sort="mac_chinh">Mác chính</button></th>
+          <th data-field="ncc_chinh"><button data-sort="ncc_chinh">NCC chính</button></th>
+          <th data-field="xuat_xu_chinh"><button data-sort="xuat_xu_chinh">Xuất xứ</button></th>
+          <th data-field="ty_le_kinh_doanh" class="r"><button data-sort="ty_le_kinh_doanh">% dòng KD</button></th>
+          <th data-field="lan_cuoi"><button data-sort="lan_cuoi">Lần cuối</button></th>
+        </tr></thead>
+        <tbody data-draw="tbl" data-ds="dn_danh_sach" data-filter="dnlist" data-keys="mst" data-cols="ten:dnname,tan_12t:n1:bar,usd_12t:usd,gia_12t:n2,tang_truong:sgn,so_thang_co_nhap_12t:n0,ngay_giua_2_lan_12t:n1,mac_chinh:mono,ncc_chinh:wrap,xuat_xu_chinh:t,ty_le_kinh_doanh:pct,lan_cuoi:mono" data-click="dnsel"></tbody>
+      </table></div>
+    </div>
+
+    <div class="pmc-filters" id="dn-chon">
+      <div class="pmc-field"><label for="f-dn">Doanh nghiệp</label>
+        <select id="f-dn" class="pmc-wide" data-draw="seldn" data-source="dn_danh_sach" aria-label="Doanh nghiệp"></select></div>
+      <div class="pmc-field"><label for="f-dky">Kỳ</label>
+        <select id="f-dky" data-param="dky">
+          <option value="12T">12 tháng gần nhất (10/2025 – 09/2026)</option>
+          <option value="2026">Năm 2026 (T1–T9)</option>
+          <option value="2025">Năm 2025</option>
+          <option value="2024">Năm 2024</option>
+          <option value="2023">Năm 2023</option>
+          <option value="2022">Năm 2022</option>
+          <option value="Tất cả">Toàn bộ 2022 – 2026</option>
+        </select></div>
+    </div>
+    <div class="pmc-prof" id="dn-ho-so"><h2 data-draw="dnname" data-source="dn_danh_sach" data-field="ten">—</h2><span class="mst">MST <b data-draw="dnname" data-source="dn_danh_sach" data-field="mst">—</b></span><span class="mst">Tỉnh <b data-draw="dnname" data-source="dn_danh_sach" data-field="tinh">—</b></span></div>
+    <div class="pmc-prof"><span class="mst">Điều kiện giá hay dùng: <b data-draw="dnname" data-source="dn_danh_sach" data-field="dk_gia_chinh">—</b></span><span class="mst">Cảng xếp chính: <b data-draw="dnname" data-source="dn_danh_sach" data-field="cang_xep_chinh">—</b></span><span class="mst">Cảng dỡ chính: <b data-draw="dnname" data-source="dn_danh_sach" data-field="cang_do_chinh">—</b></span></div>
+
+    <div class="pmc-group">
+      <div class="pmc-eyebrow">Tổng trong kỳ</div>
+      <div class="pmc-kpis">
+        <div class="pmc-kpi"><span class="lb">Khối lượng nhập</span><span class="vl"><b data-draw="kdn" data-source="dn_tong_hop" data-field="tong_tan" data-fmt="n1">—</b><small>tấn</small></span><span class="sub"><b data-draw="kdn" data-source="dn_tong_hop" data-field="so_dong" data-fmt="n0">—</b> dòng hàng</span></div>
+        <div class="pmc-kpi"><span class="lb">Giá trị nhập</span><span class="vl"><b data-draw="kdn" data-source="dn_tong_hop" data-field="tong_usd" data-fmt="usd">—</b></span><span class="sub">Mọi đơn vị tính</span></div>
+        <div class="pmc-kpi"><span class="lb">Số tờ khai</span><span class="vl"><b data-draw="kdn" data-source="dn_tong_hop" data-field="so_to_khai" data-fmt="n0">—</b></span><span class="sub">Có nhập <b data-draw="kdn" data-source="dn_tong_hop" data-field="so_thang_co_nhap" data-fmt="n0">—</b> / <b data-draw="kdn" data-source="dn_tong_hop" data-field="so_thang_ky" data-fmt="n0">—</b> tháng có dữ liệu</span></div>
+        <div class="pmc-kpi"><span class="lb">Độ rộng nguồn hàng</span><span class="vl"><b data-draw="kdn" data-source="dn_tong_hop" data-field="so_mac" data-fmt="n0">—</b><small>mác</small></span><span class="sub"><b data-draw="kdn" data-source="dn_tong_hop" data-field="so_ncc" data-fmt="n0">—</b> nhà cung cấp</span></div>
+      </div>
+    </div>
+    <div class="pmc-group">
+      <div class="pmc-eyebrow">Trung bình</div>
+      <div class="pmc-kpis">
+        <div class="pmc-kpi"><span class="lb">Giá bình quân gia quyền</span><span class="vl"><b data-draw="kdn" data-source="dn_tong_hop" data-field="gia_tb" data-fmt="n2">—</b><small>USD/kg</small></span><span class="sub">Khoảng 80% giữa: <b data-draw="kdn" data-source="dn_tong_hop" data-field="gia_p10" data-fmt="n2">—</b> – <b data-draw="kdn" data-source="dn_tong_hop" data-field="gia_p90" data-fmt="n2">—</b></span></div>
+        <div class="pmc-kpi"><span class="lb">Khối lượng mỗi tờ khai</span><span class="vl"><b data-draw="kdn" data-source="dn_tong_hop" data-field="tan_tb_to_khai" data-fmt="n2">—</b><small>tấn</small></span><span class="sub">Cỡ lô điển hình</span></div>
+        <div class="pmc-kpi"><span class="lb">Nhập mỗi tháng</span><span class="vl"><b data-draw="kdn" data-source="dn_tong_hop" data-field="tan_tb_thang" data-fmt="n1">—</b><small>tấn/tháng</small></span><span class="sub">Tính trên số tháng có dữ liệu trong kỳ</span></div>
+        <div class="pmc-kpi"><span class="lb">Tần suất nhập</span><span class="vl"><b data-draw="kdn" data-source="dn_tong_hop" data-field="ngay_giua_2_lan" data-fmt="n1">—</b><small>ngày/lần</small></span><span class="sub">Khoảng cách bình quân giữa 2 ngày nhập; <b data-draw="kdn" data-source="dn_tong_hop" data-field="so_ngay_nhap" data-fmt="n0">—</b> ngày có hàng về</span></div>
+      </div>
+    </div>
+
+    <div class="pmc-card" id="dn-theo-thang"><h3>Nhập theo tháng</h3>
+      <p class="note">Cột: tấn nhập. Đường: giá bình quân USD/kg. Ô gạch chéo là tháng không có dữ liệu.</p>
+      <div class="legrow"><span><i style="background:var(--pmc-bar)"></i>Tấn</span><span><i class="ln" style="background:var(--pmc-line)"></i>Giá USD/kg</span><span class="pmc-miss"><i></i>Thiếu dữ liệu</span></div>
+      <div class="pmc-chart" data-draw="combo" data-source="dn_theo_thang" data-filter="dn"></div>
+    </div>
+
+    <div class="pmc-grid">
+      <div class="pmc-card" id="dn-co-cau-mac"><h3>Cơ cấu mác</h3><p class="note">Theo giá trị USD, 7 mác lớn nhất.</p>
+        <div class="pmc-donut" data-draw="donut" data-source="dn_mac" data-filter="dn" data-label="mac" data-val="usd"></div>
+        <div class="pmc-tbox"><table data-source="dn_mac" data-row-key="key,mac">
+          <thead><tr><th data-field="mac">Mác</th><th data-field="tan" class="r">Tấn</th><th data-field="usd" class="r">Giá trị</th><th data-field="gia" class="r">USD/kg</th><th data-field="so_to_khai" class="r">Tờ khai</th></tr></thead>
+          <tbody data-draw="tbl" data-ds="dn_mac" data-filter="dn" data-keys="key,mac" data-cols="mac:mono,tan:n1:bar,usd:usd,gia:n2,so_to_khai:n0"></tbody>
+        </table></div>
+      </div>
+      <div class="pmc-card" id="dn-quy-cach"><h3>Quy cách nhập nhiều nhất</h3><p class="note">Mác, temper và độ dày tách từ mô tả hàng; "?" là không ghi.</p>
+        <div class="pmc-tbox"><table data-source="dn_quy_cach" data-row-key="key,qc_id">
+          <thead><tr><th data-field="mac">Mác</th><th data-field="trang_thai">Temper</th><th data-field="day_mm" class="r">Dày mm</th><th data-field="tan" class="r">Tấn</th><th data-field="gia" class="r">USD/kg</th><th data-field="so_to_khai" class="r">Tờ khai</th></tr></thead>
+          <tbody data-draw="tbl" data-ds="dn_quy_cach" data-filter="dn" data-keys="key,qc_id" data-cols="mac:mono,trang_thai:mono,day_mm:n2,tan:n1:bar,gia:n2,so_to_khai:n0"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="pmc-grid">
+      <div class="pmc-card" id="dn-ncc"><h3>Nhà cung cấp</h3><p class="note">10 nhà xuất khẩu lớn nhất của DN trong kỳ.</p>
+        <div class="pmc-tbox"><table data-source="dn_nha_cung_cap" data-row-key="key,nha_cung_cap">
+          <thead><tr><th data-field="nha_cung_cap">Nhà cung cấp</th><th data-field="xuat_xu">Xuất xứ</th><th data-field="cang_xep">Cảng xếp</th><th data-field="dieu_kien">ĐK giá</th><th data-field="tan" class="r">Tấn</th><th data-field="gia" class="r">USD/kg</th><th data-field="so_to_khai" class="r">Tờ khai</th><th data-field="lan_cuoi">Lần cuối</th></tr></thead>
+          <tbody data-draw="tbl" data-ds="dn_nha_cung_cap" data-filter="dn" data-keys="key,nha_cung_cap" data-cols="nha_cung_cap:wrap,xuat_xu:t,cang_xep:t,dieu_kien:mono,tan:n1:bar,gia:n2,so_to_khai:n0,lan_cuoi:mono"></tbody>
+        </table></div>
+      </div>
+      <div class="pmc-card" id="dn-cang"><h3>Cảng dỡ hàng</h3><p class="note">Nơi hàng về, cho biết kho và vùng khách của DN.</p>
+        <div class="pmc-tbox"><table data-source="dn_cang" data-row-key="key,cang_do">
+          <thead><tr><th data-field="cang_do">Cảng</th><th data-field="tan" class="r">Tấn</th><th data-field="usd" class="r">Giá trị</th><th data-field="so_to_khai" class="r">Tờ khai</th></tr></thead>
+          <tbody data-draw="tbl" data-ds="dn_cang" data-filter="dn" data-keys="key,cang_do" data-cols="cang_do:wrap,tan:n1:bar,usd:usd,so_to_khai:n0"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 3: THỊ TRƯỜNG ===================== -->
+  <section class="pmc-sec" id="tt" hidden data-tab="tt">
+    <div class="pmc-card" id="tt-theo-nam"><h3>Tổng và trung bình theo năm</h3>
+      <p class="note">Toàn bộ HS 7606, mọi loại hình. Năm thiếu tháng thì so bằng cột trung bình tháng, đừng so cột tổng.</p>
+      <div class="pmc-tbox"><table data-source="tt_theo_nam" data-row-key="nam">
+        <thead><tr><th data-field="nam">Năm</th><th data-field="so_thang" class="r">Số tháng</th><th data-field="tong_tan" class="r">Tổng tấn</th><th data-field="tan_tb_thang" class="r">Tấn/tháng</th><th data-field="tong_usd" class="r">Tổng giá trị</th><th data-field="usd_tb_thang" class="r">Giá trị/tháng</th><th data-field="gia_tb" class="r">USD/kg</th><th data-field="so_dn" class="r">Số DN</th><th data-field="so_to_khai" class="r">Tờ khai</th><th data-field="ty_le_co_mac" class="r">% dòng có mác</th><th data-field="ty_le_co_kg" class="r">% dòng khai kg</th></tr></thead>
+        <tbody data-draw="tbl" data-ds="tt_theo_nam" data-filter="all" data-keys="nam" data-cols="nam:mono,so_thang:n0,tong_tan:n0,tan_tb_thang:n0:bar,tong_usd:usd,usd_tb_thang:usd,gia_tb:n2,so_dn:n0,so_to_khai:n0,ty_le_co_mac:pct,ty_le_co_kg:pct"></tbody>
+      </table></div>
+    </div>
+    <div class="pmc-card" id="tt-theo-thang"><h3>Khối lượng nhập theo tháng và loại hình</h3>
+      <p class="note">Tấn mỗi tháng, chồng theo loại hình nhập. Ô gạch chéo là tháng không có dữ liệu.</p>
+      <div class="pmc-chart" data-draw="stack" data-source="tt_theo_thang"></div>
+    </div>
+    <div class="pmc-filters"><div class="pmc-field"><label for="f-nam">Năm cho hai biểu đồ dưới</label>
+      <select id="f-nam" data-param="nam"><option value="2026">2026 (T1–T9)</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select></div></div>
+    <div class="pmc-grid">
+      <div class="pmc-card" id="tt-pie-mac"><h3>Cơ cấu mác</h3><p class="note">Theo giá trị USD. "Chưa rõ" là dòng không tách được mác từ mô tả.</p>
+        <div class="pmc-donut" data-draw="donut" data-source="tt_mac_theo_nam" data-filter="nam" data-label="mac" data-val="usd" data-top="8"></div></div>
+      <div class="pmc-card" id="tt-pie-xuat-xu"><h3>Xuất xứ</h3><p class="note">Theo giá trị USD.</p>
+        <div class="pmc-donut" data-draw="donut" data-source="tt_xuat_xu_theo_nam" data-filter="nam" data-label="xuat_xu" data-val="usd" data-top="6"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 4: GHI CHÚ ===================== -->
+  <section class="pmc-sec" id="cach-doc" hidden data-tab="cach-doc">
+    <div class="pmc-notes">
+      <div class="pmc-card"><h3>Dữ liệu lấy từ đâu</h3>
+        <ul>
+          <li>Dữ liệu tờ khai nhập khẩu 2022 đến 09/2026, chỉ có HS 7606 (nhôm tấm, lá, dải, cuộn dày trên 0,2 mm). Không có ống, dây, cây.</li>
+          <li>Chỉ lấy sheet tổng của từng năm; các sheet lọc theo mác hoặc nước bị bỏ để không đếm trùng.</li>
+          <li>Thiếu T5/2025, T5 và T6/2026. Các biểu đồ để trống những tháng này, không nội suy.</li>
+          <li>Đã bỏ 4.613 dòng trùng y hệt nhau.</li>
+        </ul></div>
+      <div class="pmc-card"><h3>Cách tính</h3>
+        <ul>
+          <li>Tấn: chỉ cộng dòng khai theo kilogam, tấn, gam. Dòng khai theo cái, tấm, m2 không có trọng lượng nên không vào tấn, nhưng vẫn vào giá trị USD.</li>
+          <li>Giá bình quân gia quyền = tổng USD / tổng kg, chỉ trên dòng khai kg có giá 0,5–200 USD/kg.</li>
+          <li>Giá trung vị và khoảng 80% giữa (P10–P90) tính trên từng dòng hàng, cho biết giá phổ biến và độ phân tán.</li>
+          <li>Trung bình mỗi tháng chia cho số tháng có dữ liệu trong kỳ, không chia cho 12.</li>
+          <li>Doanh nghiệp gom theo mã số thuế; tên lấy cách viết xuất hiện nhiều nhất.</li>
+          <li>Tần suất nhập = số ngày bình quân giữa hai ngày có hàng về liên tiếp.</li>
+        </ul></div>
+      <div class="pmc-card"><h3>Giới hạn cần biết</h3>
+        <ul>
+          <li>Mác tách tự động từ mô tả hàng, nhận được khoảng một nửa số dòng. Phần còn lại nằm ở "Chưa rõ", nên số theo mác thấp hơn thực tế. Số đứng cạnh dấu x, *, mm (kích thước) và năm sản xuất không được tính là mác, nên mác 1200, 1100 và 2024 có thể thiếu một ít dòng thật.</li>
+          <li>Độ dày lấy cạnh nhỏ nhất của quy cách, hoặc số ghi sau chữ "dày". Với hàng cắt khối, cạnh nhỏ nhất có thể là chiều rộng chứ không phải độ dày.</li>
+          <li>231 dòng khai đơn giá theo USD/tấn nhưng ghi là USD/kg; đã chia 1.000. 803 dòng giá trên 200 USD/kg bị loại khỏi tổng.</li>
+          <li>Dòng doanh nghiệp chế xuất mua trong nước thường có đơn giá 0, nên không vào giá bình quân.</li>
+          <li>Năm 2022 có khoảng 24% dòng không có số tờ khai, số tờ khai năm 2022 thấp hơn thực tế.</li>
+        </ul></div>
+      <div class="pmc-card"><h3>Về bản công khai này</h3>
+        <ul>
+          <li>Dựng lại từ tờ khai thô, có thể lệch nhẹ so với số liệu chính thức. Mác, temper, độ dày là kết quả tách tự động.</li>
+          <li>Không đăng số điện thoại và địa chỉ doanh nghiệp. Đơn vị quốc phòng không xuất hiện ở bảng cấp doanh nghiệp, chỉ nằm trong số tổng.</li>
+          <li>Giá ở đây là giá nhập khai báo, chưa gồm thuế, phí và lãi. Chỉ để tham khảo, không phải báo giá.</li>
+        </ul></div>
+    </div>
+  </section>
+  <button type="button" class="pmc-up">↑ Lên đầu trang</button>
+</div>
+
+<script>
+(function(){
+  const P = window.PMC = {};
+  P.missing = ['2025-05','2026-05','2026-06'];
+  P.first = '2022-01'; P.last = '2026-09';
+  P.enc = (v) => String(v).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D');
+  P.kenc = (v) => encodeURIComponent(String(v));
+  const f0=d3.format(',.0f'), f1=d3.format(',.1f'), f2=d3.format(',.2f'), fp=d3.format('.1%');
+  P.fmt = (t, v) => {
+    if (v === null || v === undefined || v === '' || (typeof v === 'number' && isNaN(v))) return '—';
+    switch (t) {
+      case 'n0': return f0(v); case 'n1': return f1(v); case 'n2': return f2(v);
+      case 'usd': return '$' + d3.format('.3~s')(v).replace('G','B');
+      case 'pct': return fp(v);
+      case 'sgn': return (v > 0 ? '+' : '') + fp(v);
+      default: return String(v);
+    }
+  };
+  P.rows = (id) => { const d = dash.data(id); if (d.status !== 'ok') return null; const x = d.data; return Array.isArray(x) ? x : (x && (x.rows || x.data)) || []; };
+  P.status = (id) => dash.data(id).status;
+  P.css = (n) => getComputedStyle(document.getElementById('pmc') || document.body).getPropertyValue('--' + n).trim();
+  P.pal = () => [1,2,3,4,5,6,7,8].map((i) => P.css('c' + i));
+  P.months = (a, b) => { const out = []; let [y, m] = a.split('-').map(Number); const [yb, mb] = b.split('-').map(Number);
+    while (y < yb || (y === yb && m <= mb)) { out.push(y + '-' + String(m).padStart(2,'0')); m++; if (m > 12) { m = 1; y++; } } return out; };
+  P.range = (ky) => {
+    if (ky === '12T') return ['2025-10','2026-09'];
+    if (ky === 'Tất cả' || !ky) return [P.first, P.last];
+    if (ky === '2026') return ['2026-01','2026-09'];
+    return [ky + '-01', ky + '-12'];
+  };
+  P.prm = () => { const p = dash.params(); return {
+    tab: p.tab || 'mac', mac: p.mac || '6061', ky: p.ky || '12T', lh: p.lh || 'Tất cả', sz: p.sz || 'Tất cả', lm: p.lm || '3003', tp: p.tp || 'Tất cả', d1: p.d1 || '', d2: p.d2 || '', m1: p.m1 || '2026-08', m2: p.m2 || '2026-09', llh: p.llh || 'Tất cả', lsel: p.lsel || '', q: p.q || '',
+    dn: p.dn || '3700696204', dky: p.dky || '12T', dq: p.dq || '', ds: p.ds || 'usd_12t', dd: p.dd || 'desc', nam: p.nam || '2025' }; };
+  P.keyFor = (mode) => { const p = P.prm();
+    if (mode === 'mac3') return p.mac + '|' + p.ky + '|' + p.lh;
+    if (mode === 'mac2') return p.mac + '|' + p.ky;
+    if (mode === 'macsz') return p.mac + '|' + p.ky + '|' + p.sz;
+    if (mode === 'mac') return p.mac + '|' + p.lh;
+    if (mode === 'dn') return p.dn + '|' + p.dky;
+    return null; };
+  P.fail = (el) => { el.replaceChildren(); const d = document.createElement('div'); d.className = 'fail'; d.textContent = 'Không tải được dữ liệu'; el.appendChild(d); };
+  P.tip = (el) => { let t = el.querySelector(':scope > .pmc-tt'); if (!t) { t = document.createElement('div'); t.className = 'pmc-tt'; t.hidden = true; el.appendChild(t); } return t; };
+  /* Tooltip: at most one update per frame, rebuilt only when its text changes */
+  const tipKey = new WeakMap(); let tipRaf = 0, tipPend = null;
+  P.showTip = (el, tip, ev, lines) => {
+    tipPend = {el, tip, cx: ev.clientX, cy: ev.clientY, lines};
+    if (tipRaf) return;
+    tipRaf = requestAnimationFrame(() => {
+      tipRaf = 0; const q = tipPend; tipPend = null; if (!q) return;
+      const key = q.lines.join('\n');
+      if (tipKey.get(q.tip) !== key) {
+        q.tip.replaceChildren(); q.lines.forEach((l, i) => { const d = document.createElement('div'); if (i === 0) d.className = 'h'; d.textContent = l; q.tip.appendChild(d); });
+        tipKey.set(q.tip, key);
+      }
+      q.tip.hidden = false; const r = q.el.getBoundingClientRect(); let x = q.cx - r.left + 12, y = q.cy - r.top + 12;
+      const w = q.tip.offsetWidth, h = q.tip.offsetHeight; if (x + w > r.width) x = Math.max(0, q.cx - r.left - w - 12); if (y + h > r.height) y = Math.max(0, r.height - h);
+      q.tip.style.left = x + 'px'; q.tip.style.top = y + 'px';
+    });
+  };
+  P.hideTip = (tip) => { tipPend = null; tip.hidden = true; };
+
+  /* Speed: skip a redraw when nothing it depends on changed */
+  const memo = new WeakMap();
+  P.sig = (id) => { const d = dash.data(id); return [d.status, d.data]; };
+  P.memoDraw = (name, sigFn, fn) => dash.draw(name, (el) => {
+    const sig = sigFn(el, P.prm()), prev = memo.get(el);
+    if (prev && prev.length === sig.length && prev.every((v, i) => v === sig[i])) return;
+    memo.delete(el); fn(el); memo.set(el, sig);
+  });
+  /* Results kept until their inputs change */
+  const cc = new Map();
+  P.cached = (name, deps, fn) => {
+    const c = cc.get(name);
+    if (c && c.deps.length === deps.length && c.deps.every((v, i) => v === deps[i])) return c.val;
+    const val = fn(); cc.set(name, {deps, val}); return val;
+  };
+  /* Rows of a dataset grouped by one column, built once per load */
+  const idx = new WeakMap();
+  P.pick = (id, k, field = 'key') => {
+    const d = dash.data(id); if (d.status !== 'ok') return null;
+    const rows = P.rows(id), src = d.data;
+    if (!src || typeof src !== 'object') return rows.filter((r) => r[field] === k);
+    let m = idx.get(src); if (!m) { m = new Map(); idx.set(src, m); }
+    let g = m.get(field);
+    if (!g) { g = new Map(); for (const r of rows) { const v = r[field]; const a = g.get(v); if (a) a.push(r); else g.set(v, [r]); } m.set(field, g); }
+    return g.get(k) || [];
+  };
+  P.band = (d) => { if (d == null || d === '') return 'Chưa rõ'; const B = [[0.5,'≤0,5'],[1,'0,5–1'],[2,'1–2'],[3,'2–3'],[6,'3–6'],[10,'6–10'],[20,'10–20'],[50,'20–50'],[100,'50–100']]; for (const [t, l] of B) if (d <= t) return l; return '>100'; };
+  P.go = (tab) => { dash.setParams({tab}); dash.setLink(tab); const t = document.getElementById('pmc'); if (t) t.scrollIntoView({block:'start'}); };
+})();
+</script>
+
+<script>
+/* Smooth: instant feedback, rows added as you scroll, sticky tabs helpers */
+(function(){
+  const root = () => document.getElementById('pmc');
+  PMC.later = (fn) => {
+    const r = root(); if (r) r.classList.add('busy');
+    requestAnimationFrame(() => setTimeout(() => { try { fn(); } finally { requestAnimationFrame(() => { if (r) r.classList.remove('busy'); }); } }, 0));
+  };
+  PMC.tab = (tab) => {
+    document.querySelectorAll('[data-tab-btn]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tabBtn === tab)));
+    document.querySelectorAll('[data-tab]').forEach((s) => { s.hidden = s.dataset.tab !== tab; });
+    PMC.later(() => { dash.setParams({tab}); dash.setLink(tab); });
+    const nav = document.querySelector('.pmc-tabs'), top = document.querySelector('[data-tab="' + tab + '"]');
+    if (nav && top && top.getBoundingClientRect().top < nav.getBoundingClientRect().bottom) top.scrollIntoView({block: 'start'});
+  };
+  /* Long tables: put 80 rows on screen, add more near the bottom; a redraw of the same list keeps your place */
+  const kept = new WeakMap();
+  PMC.paged = (tb, frag) => {
+    const all = Array.from(frag.childNodes), box = tb.closest('.pmc-tbox');
+    const sig = all.length + '|' + (all.length ? all[0].dataset.key + '|' + all[all.length - 1].dataset.key : '');
+    const old = kept.get(tb), same = !!old && old.sig === sig;
+    const st = {sig, shown: 0, top: same ? old.top : 0};
+    kept.set(tb, st);
+    const more = (n) => { const f = document.createDocumentFragment(); all.slice(st.shown, st.shown + n).forEach((x) => f.appendChild(x)); st.shown = Math.min(all.length, st.shown + n); tb.appendChild(f); };
+    more(Math.max(80, same ? old.shown : 0));
+    if (!box) { more(all.length); return; }
+    box.scrollTop = st.top;
+    let wait = false;
+    box.onscroll = () => { if (wait) return; wait = true; requestAnimationFrame(() => { wait = false; st.top = box.scrollTop; if (st.shown < all.length && box.scrollTop + box.clientHeight > box.scrollHeight - 400) more(80); }); };
+  };
+  document.querySelectorAll('.pmc-up').forEach((b) => b.addEventListener('click', () => { const r = root(); if (r) r.scrollIntoView({block: 'start', behavior: 'smooth'}); }));
+  dash.onData(() => {
+    const p = PMC.prm(), months = PMC.months(PMC.first, PMC.last);
+    document.querySelectorAll('#lo-nhanh [data-last]').forEach((b) => {
+      const n = +b.dataset.last, m1 = n ? months[Math.max(0, months.indexOf(PMC.last) - n + 1)] : PMC.first;
+      b.setAttribute('aria-pressed', String(p.m1 === m1 && p.m2 === PMC.last));
+    });
+  });
+})();
+</script>
+
+<script>
+/* Tabs, static filters, theme class */
+(function(){
+  document.querySelectorAll('[data-tab-btn]').forEach((b) => b.addEventListener('click', () => PMC.tab(b.dataset.tabBtn)));
+  document.querySelectorAll('select[data-param]').forEach((s) => s.addEventListener('change', () => PMC.later(() => dash.setParams({[s.dataset.param]: s.value}))));
+  /* Typing waits a moment before filtering, so each keystroke doesn't redraw the page */
+  const timers = new Map();
+  document.querySelectorAll('input[data-param]').forEach((s) => {
+    const send = () => { clearTimeout(timers.get(s)); timers.delete(s); if ((PMC.prm()[s.dataset.param] || '') !== s.value) dash.setParams({[s.dataset.param]: s.value}); };
+    s.addEventListener('input', () => { clearTimeout(timers.get(s)); timers.set(s, setTimeout(send, 250)); });
+    s.addEventListener('change', send);
+  });
+  document.querySelectorAll('#dn-list th button[data-sort]').forEach((b) => b.addEventListener('click', () => {
+    const p = PMC.prm(); const c = b.dataset.sort;
+    dash.setParams(p.ds === c ? {dd: p.dd === 'desc' ? 'asc' : 'desc'} : {ds: c, dd: (c === 'ten' || c === 'mac_chinh' || c === 'ncc_chinh' || c === 'xuat_xu_chinh' || c === 'lan_cuoi') ? 'asc' : 'desc'});
+  }));
+  const tabs = ['lo','mac','dn','tt','cach-doc'];
+  const h = location.hash.slice(1); if (tabs.includes(h)) dash.setParams({tab: h});
+  dash.onData(() => {
+    const p = PMC.prm();
+    document.querySelectorAll('[data-tab]').forEach((s) => { s.hidden = s.dataset.tab !== p.tab; });
+    document.querySelectorAll('[data-tab-btn]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tabBtn === p.tab)));
+    document.querySelectorAll('select[data-param]').forEach((s) => { const v = p[s.dataset.param]; if (v !== undefined) s.value = v; });
+    document.querySelectorAll('input[data-param]').forEach((s) => { if (s !== document.activeElement) s.value = p[s.dataset.param] || ''; });
+    document.querySelectorAll('#dn-list th[data-field]').forEach((th) => { const b = th.querySelector('button'); th.setAttribute('aria-sort', b && b.dataset.sort === p.ds ? (p.dd === 'asc' ? 'ascending' : 'descending') : 'none'); });
+  });
+})();
+</script>
+
+<script>
+/* Selects whose choices are data */
+PMC.memoDraw('selmac', (el, p) => [...PMC.sig('mac_tong_hop'), p.mac], (sel) => {
+  const rows = PMC.rows('mac_tong_hop');
+  if (!rows) { sel.replaceChildren(); return; }
+  const list = rows.filter((r) => r.ky === 'Tất cả' && r.lh === 'Tất cả').sort((a, b) => (a.mac === 'Chưa rõ') - (b.mac === 'Chưa rõ') || b.tong_usd - a.tong_usd);
+  sel.replaceChildren(...list.map((r) => new Option(r.mac === 'Chưa rõ' ? 'Chưa rõ mác' : r.mac + '  ·  ' + PMC.fmt('n0', r.tong_tan) + ' tấn 2022–26', r.mac)));
+  sel.value = PMC.prm().mac;
+  sel.onchange = () => dash.setParams({mac: sel.value, q: ''});
+});
+PMC.memoDraw('seldn', (el, p) => [...PMC.sig('dn_danh_sach'), p.dn], (sel) => {
+  const rows = PMC.rows('dn_danh_sach');
+  if (!rows) { sel.replaceChildren(); return; }
+  const list = rows.slice().sort((a, b) => (b.usd_12t - a.usd_12t));
+  sel.replaceChildren(...list.map((r) => new Option(r.ten, r.mst)));
+  sel.value = PMC.prm().dn;
+  sel.onchange = () => dash.setParams({dn: sel.value});
+});
+</script>
+
+<script>
+/* KPI numbers */
+function pmcKpi(el, ds, key) {
+  const rows = PMC.pick(ds, key);
+  el.dataset.where = 'key=' + PMC.enc(key);
+  if (!rows) { el.textContent = '—'; return; }
+  const r = rows[0];
+  el.textContent = r ? PMC.fmt(el.dataset.fmt, r[el.dataset.field]) : '—';
+}
+PMC.memoDraw('kmac', () => [...PMC.sig('mac_tong_hop'), PMC.keyFor('mac3')], (el) => pmcKpi(el, 'mac_tong_hop', PMC.keyFor('mac3')));
+PMC.memoDraw('kdn', () => [...PMC.sig('dn_tong_hop'), PMC.keyFor('dn')], (el) => pmcKpi(el, 'dn_tong_hop', PMC.keyFor('dn')));
+PMC.memoDraw('dnname', (el, p) => [...PMC.sig('dn_danh_sach'), p.dn], (el) => {
+  const m = PMC.prm().dn; const rows = PMC.pick('dn_danh_sach', m, 'mst');
+  el.dataset.where = 'mst=' + PMC.enc(m);
+  if (!rows) { el.textContent = '—'; return; }
+  const r = rows[0];
+  el.textContent = r ? (r[el.dataset.field] || '—') : (el.dataset.field === 'ten' ? 'Chưa có hồ sơ cho doanh nghiệp này' : el.dataset.field === 'mst' ? m : '—');
+});
+</script>
+
+<script>
+/* Generic table body */
+PMC.memoDraw('tbl', (tb, p) => {
+  const ds = tb.dataset.ds, mode = tb.dataset.filter;
+  const extra = mode === 'recent' ? [p.mac, p.lh, p.sz, p.q] : mode === 'dnlist' ? [p.dq, p.ds, p.dd, p.dn] : mode === 'all' ? [] : [PMC.keyFor(mode), tb.dataset.click === 'sz' ? p.sz : ''];
+  return [...PMC.sig(ds), mode, ...extra];
+}, (tb) => {
+  const ds = tb.dataset.ds, mode = tb.dataset.filter, p = PMC.prm();
+  const st = PMC.status(ds);
+  let rows = PMC.rows(ds);
+  tb.replaceChildren();
+  if (!rows) { if (st === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 12; td.className = 'fail'; td.textContent = 'Không tải được dữ liệu'; tr.appendChild(td); tb.appendChild(tr); } return; }
+  if (mode === 'mac3' || mode === 'dn' || mode === 'mac2' || mode === 'macsz') { rows = PMC.pick(ds, PMC.keyFor(mode)); if (tb.dataset.order) { const o = tb.dataset.order; rows = rows.slice().sort((a, b) => a[o] - b[o]); } }
+  else if (mode === 'recent') {
+    const q = p.q.trim().toLowerCase();
+    rows = PMC.pick(ds, p.mac, 'mac').filter((r) => (p.lh === 'Tất cả' || r.loai_hinh === p.lh) && (p.sz === 'Tất cả' || PMC.band(r.day_mm) === p.sz) &&
+      (!q || [r.ten, r.quy_cach, r.trang_thai, r.nha_cung_cap, r.xuat_xu, r.day_mm, r.mst].join(' ').toLowerCase().includes(q)));
+  } else if (mode === 'dnlist') {
+    const q = p.dq.trim().toLowerCase();
+    if (q) rows = rows.filter((r) => [r.ten, r.mst, r.mac_chinh, r.ncc_chinh, r.tinh].join(' ').toLowerCase().includes(q));
+    const c = p.ds, dir = p.dd === 'asc' ? 1 : -1;
+    // lan_cuoi sorts as text
+    rows = rows.slice().sort((a, b) => { const x = a[c], y = b[c]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir; });
+  }
+  const cols = tb.dataset.cols.split(',').map((s) => { const [f, t, bar] = s.split(':'); return {f, t, bar: bar === 'bar'}; });
+  const keys = tb.dataset.keys.split(',');
+  const maxes = {}; cols.filter((c) => c.bar).forEach((c) => { maxes[c.f] = d3.max(rows, (r) => r[c.f]) || 1; });
+  const frag = document.createDocumentFragment();
+  rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = keys.length === 1 ? String(r[keys[0]]) : keys.map((k) => PMC.kenc(r[k])).join(',');
+    if (tb.dataset.click === 'dnsel') { tr.className = 'click' + (r.mst === p.dn ? ' on' : ''); tr.dataset.mst = r.mst; }
+    if (tb.dataset.click === 'dn') { tr.className = 'click'; tr.dataset.mst = r.mst; }
+    if (tb.dataset.click === 'sz') { tr.className = 'click' + (r.size === p.sz ? ' on' : ''); tr.dataset.sz = r.size; }
+    cols.forEach((c) => {
+      const td = document.createElement('td'); const v = r[c.f];
+      const num = ['n0','n1','n2','usd','pct','sgn'].includes(c.t);
+      if (num) td.className = 'r';
+      if (c.t === 'wrap') td.className = 'wrap';
+      if (c.t === 'mono') td.className = 'mono';
+      if (c.t === 'tag') { const s = document.createElement('span'); s.className = 'tag'; s.textContent = v || '—'; td.appendChild(s); }
+      else if (c.t === 'dnname') { td.className = 'wrap'; td.textContent = v; }
+      else if (c.bar) { const w = document.createElement('div'); w.className = 'cbar'; const sp = document.createElement('span'); sp.textContent = PMC.fmt(c.t, v); const b = document.createElement('s'); b.style.width = Math.max(2, 48 * (v || 0) / maxes[c.f]) + 'px'; w.append(sp, b); td.appendChild(w); }
+      else { td.textContent = num ? PMC.fmt(c.t, v) : (v === null || v === undefined || v === '' ? '—' : String(v)); if (c.t === 'sgn' && v != null) td.classList.add(v >= 0 ? 'pos' : 'neg'); }
+      tr.appendChild(td);
+    });
+    frag.appendChild(tr);
+  });
+  PMC.paged(tb, frag);
+  tb.onclick = (ev) => { const zs = ev.target.closest('tr[data-sz]'); if (zs) { dash.setParams({sz: zs.dataset.sz === PMC.prm().sz ? 'Tất cả' : zs.dataset.sz}); return; }
+    const tr = ev.target.closest('tr[data-mst]'); if (!tr) return;
+    if (tb.dataset.click === 'dnsel') { dash.setParams({dn: tr.dataset.mst}); const h = document.getElementById('dn-chon'); if (h) h.scrollIntoView({block:'start', behavior:'smooth'}); }
+    else { dash.setParams({dn: tr.dataset.mst, tab: 'dn'}); dash.setLink('dn'); } };
+});
+</script>
+
+
+<script>
+/* Tab: tìm hàng theo tháng */
+(function(){
+  const months = PMC.months(PMC.first, PMC.last);
+  PMC.memoDraw('lomonth', (sel, p) => [p[sel.dataset.param]], (sel) => {
+    if (!sel.options.length) sel.replaceChildren(...months.slice().reverse().map((m) => new Option(m.slice(5) + '/' + m.slice(0, 4) + (PMC.missing.includes(m) ? ' (thiếu dữ liệu)' : ''), m)));
+    sel.value = PMC.prm()[sel.dataset.param];
+  });
+  document.querySelectorAll('#lo-nhanh [data-last]').forEach((b) => b.addEventListener('click', () => {
+    const n = +b.dataset.last; const m2 = PMC.last;
+    const m1 = n ? months[Math.max(0, months.indexOf(m2) - n + 1)] : PMC.first;
+    dash.setParams({m1, m2, lsel: ''});
+  }));
+})();
+PMC.LO = ['lo_2022','lo_2023','lo_2024','lo_2025','lo_2026'];
+PMC.loAll = () => {
+  const parts = PMC.LO.map((id) => PMC.rows(id)); if (parts.some((x) => !x)) return null;
+  return PMC.cached('loAll', PMC.LO.map((id) => dash.data(id).data), () => [].concat(...parts)); };
+PMC.loByMac = () => { const all = PMC.loAll(); if (!all) return null; return PMC.cached('loByMac', [all], () => d3.group(all, (r) => r.mac)); };
+PMC.loStatus = () => PMC.LO.some((id) => PMC.status(id) === 'error') ? 'error' : 'loading';
+PMC.loSrc = (el) => { const p = PMC.prm(); const y = (p.m1 > p.m2 ? p.m1 : p.m2).slice(0, 4); el.dataset.source = 'lo_' + y; };
+PMC.loRows = () => {
+  const by = PMC.loByMac(); if (!by) return null;
+  const p = PMC.prm();
+  return PMC.cached('loRows', [by, p.lm, p.tp, p.m1, p.m2, p.llh, p.d1, p.d2], () => {
+    let a = p.m1, b = p.m2; if (a > b) [a, b] = [b, a];
+    const d1 = p.d1 === '' ? null : +p.d1, d2 = p.d2 === '' ? null : +p.d2;
+    return (by.get(p.lm) || []).filter((r) => (p.tp === 'Tất cả' || r.tp === p.tp) && r.thang >= a && r.thang <= b &&
+      (p.llh === 'Tất cả' || r.lh === p.llh) &&
+      (d1 === null || (r.day != null && r.day >= d1 - 1e-9)) && (d2 === null || (r.day != null && r.day <= d2 + 1e-9)));
+  });
+};
+PMC.loWhere = (el) => { const p = PMC.prm(); el.dataset.where = 'mac=' + PMC.enc(p.lm) + (p.tp !== 'Tất cả' ? '&tp=' + PMC.enc(p.tp) : ''); };
+PMC.contact = () => { const r = PMC.rows('dn_lien_he'); return PMC.cached('contact', [r ? dash.data('dn_lien_he').data : null], () => { const m = new Map(); (r || []).forEach((x) => m.set(x.mst, x)); return m; }); };
+PMC.mmyy = (m) => m.slice(5) + '/' + m.slice(2, 4);
+PMC.dayTxt = (arr) => { const v = [...new Set(arr.filter((x) => x != null))].sort((x, y) => x - y); if (!v.length) return '—'; return v.length <= 3 ? v.join(', ') : v[0] + '–' + v[v.length - 1]; };
+PMC.uniqTxt = (arr, n) => { const c = new Map(); arr.forEach((x) => { if (x && x !== '—') x.split('; ').forEach((y) => c.set(y, (c.get(y) || 0) + 1)); }); return [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map((e) => e[0]).join('; ') || '—'; };
+
+PMC.memoDraw('sellm', (el, p) => [PMC.loAll(), p.lm], (sel) => {
+  const rows = PMC.loAll(); if (!rows) { sel.replaceChildren(); return; }
+  const list = PMC.cached('sellm', [rows], () => [...d3.rollup(rows, (v) => d3.sum(v, (r) => r.usd), (r) => r.mac).entries()].sort((a, b) => b[1] - a[1]));
+  sel.replaceChildren(...list.map(([m]) => new Option(m, m)));
+  sel.value = PMC.prm().lm;
+  sel.onchange = () => PMC.later(() => dash.setParams({lm: sel.value, tp: 'Tất cả', lsel: ''}));
+});
+PMC.memoDraw('seltp', (el, p) => [PMC.loByMac(), p.lm, p.tp], (sel) => {
+  const by = PMC.loByMac(); const p = PMC.prm();
+  if (!by) { sel.replaceChildren(); return; }
+  const c = d3.rollup(by.get(p.lm) || [], (v) => v.length, (r) => r.tp);
+  const list = [...c.entries()].sort((a, b) => (a[0] === '—') - (b[0] === '—') || b[1] - a[1]);
+  sel.replaceChildren(new Option('Mọi temper', 'Tất cả'), ...list.map(([t]) => new Option(t === '—' ? 'Không ghi temper' : t, t)));
+  sel.value = list.some(([t]) => t === p.tp) ? p.tp : 'Tất cả';
+  sel.onchange = () => dash.setParams({tp: sel.value, lsel: ''});
+});
+PMC.memoDraw('klo', (el, p) => [PMC.loRows(), el.dataset.k, p.lm, p.tp, p.m1, p.m2], (el) => {
+  PMC.loWhere(el); PMC.loSrc(el);
+  const rows = PMC.loRows(); if (!rows) { el.textContent = '—'; return; }
+  const k = el.dataset.k;
+  if (k === 'dn') el.textContent = PMC.fmt('n0', new Set(rows.map((r) => r.mst)).size);
+  else if (k === 'tan') el.textContent = PMC.fmt('n1', d3.sum(rows, (r) => r.tan || 0));
+  else if (k === 'tk') el.textContent = PMC.fmt('n0', d3.sum(rows, (r) => r.tk));
+  else if (k === 'ngay') el.textContent = rows.length ? d3.max(rows, (r) => r.ngay) : '—';
+  else if (k === 'gia') { const v = rows.filter((r) => r.gia && r.tan); const kg = d3.sum(v, (r) => r.tan); el.textContent = kg ? PMC.fmt('n2', d3.sum(v, (r) => r.gia * r.tan) / kg) : '—'; }
+});
+function loEmpty(tb, n, msg) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = n; td.className = 'note'; td.textContent = msg; tr.appendChild(td); tb.appendChild(tr); }
+function loTd(tr, v, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v === null || v === undefined || v === '' ? '—' : String(v); tr.appendChild(td); return td; }
+PMC.memoDraw('lodn', (el, p) => [PMC.loRows(), PMC.loStatus(), PMC.contact(), p.lsel, p.m1, p.m2], (tb) => {
+  PMC.loSrc(tb); const rows = PMC.loRows(); tb.replaceChildren();
+  if (!rows) { loEmpty(tb, 12, PMC.loStatus() === 'error' ? 'Không tải được dữ liệu. Tải lại trang để thử lại.' : 'Đang tải dữ liệu 2022–2026, vui lòng chờ vài giây…'); return; }
+  if (!rows.length) { loEmpty(tb, 12, 'Không có DN nào nhập đúng loại này trong khoảng tháng chọn. Thử nới độ dày, bỏ temper hoặc mở rộng tháng.'); return; }
+  const ct = PMC.contact(); const p = PMC.prm();
+  const g = d3.groups(rows, (r) => r.mst).map(([mst, v]) => {
+    const kv = v.filter((r) => r.gia && r.tan); const kg = d3.sum(kv, (r) => r.tan);
+    const lh = d3.rollups(v, (x) => d3.sum(x, (r) => r.usd), (r) => r.lh).sort((a, b) => b[1] - a[1])[0][0];
+    const ncc = d3.rollups(v, (x) => d3.sum(x, (r) => r.usd), (r) => r.ncc).sort((a, b) => b[1] - a[1])[0][0];
+    const xx = d3.rollups(v, (x) => d3.sum(x, (r) => r.usd), (r) => r.xx).sort((a, b) => b[1] - a[1])[0][0];
+    return {mst, v, ngay: d3.max(v, (r) => r.ngay), thang: [...new Set(v.map((r) => r.thang))].sort().reverse(), tan: d3.sum(v, (r) => r.tan || 0), co_kg: v.some((r) => r.tan != null),
+      gia: kg ? d3.sum(kv, (r) => r.gia * r.tan) / kg : null, tk: d3.sum(v, (r) => r.tk), lh, ncc, xx};
+  }).sort((a, b) => b.ngay.localeCompare(a.ngay) || b.tan - a.tan);
+  const mx = d3.max(g, (d) => d.tan) || 1;
+  const frag = document.createDocumentFragment();
+  g.forEach((d) => {
+    const c = ct.get(d.mst) || {}; const tr = document.createElement('tr');
+    tr.dataset.key = d.mst; tr.dataset.mst = d.mst; tr.className = 'click' + (p.lsel === d.mst ? ' on' : '');
+    const t = loTd(tr, c.ten || d.mst, 'wrap'); const sm = document.createElement('small'); sm.className = 'mst'; sm.textContent = ' ' + d.mst + (c.tinh ? ' · ' + c.tinh : ''); t.appendChild(sm);
+    loTd(tr, d.ngay, 'mono nw');
+    loTd(tr, d.thang.slice(0, 6).map(PMC.mmyy).join(', ') + (d.thang.length > 6 ? ' … (' + d.thang.length + ' tháng)' : ''), 'mono');
+    const tt = document.createElement('td'); tt.className = 'r'; const w = document.createElement('div'); w.className = 'cbar'; const sp = document.createElement('span'); sp.textContent = d.co_kg ? PMC.fmt('n1', d.tan) : (PMC.uniqTxt(d.v.map((r) => r.sl_khac), 1).replace('—', '') || '—'); const b = document.createElement('s'); b.style.width = Math.max(2, 48 * d.tan / mx) + 'px'; w.append(sp, b); tt.appendChild(w); tr.appendChild(tt);
+    loTd(tr, PMC.fmt('n2', d.gia), 'r'); loTd(tr, PMC.fmt('n0', d.tk), 'r');
+    loTd(tr, PMC.uniqTxt(d.v.map((r) => r.tp), 3), 'mono'); loTd(tr, PMC.dayTxt(d.v.map((r) => r.day)), 'mono'); loTd(tr, PMC.uniqTxt(d.v.map((r) => r.qc), 3), 'mono');
+    loTd(tr, d.ncc, 'wrap'); loTd(tr, d.xx);
+    const tl = document.createElement('td'); const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = d.lh || '—'; tl.appendChild(tg); tr.appendChild(tl);
+    frag.appendChild(tr);
+  });
+  PMC.paged(tb, frag);
+  tb.onclick = (ev) => { const tr = ev.target.closest('tr[data-mst]'); if (!tr) return; const cur = PMC.prm().lsel; dash.setParams({lsel: cur === tr.dataset.mst ? '' : tr.dataset.mst}); const h = document.getElementById('lo-chi-tiet'); if (h && cur !== tr.dataset.mst) h.scrollIntoView({block: 'start', behavior: 'smooth'}); };
+});
+PMC.memoDraw('lonote', (el, p) => [PMC.contact(), p.lsel], (el) => {
+  const p = PMC.prm(); const ct = PMC.contact();
+  el.dataset.where = 'mst=' + PMC.enc(p.lsel);
+  el.textContent = p.lsel ? ((ct.get(p.lsel) || {}).ten || p.lsel) : '—';
+});
+dash.onData(() => {
+  const on = !!PMC.prm().lsel;
+  document.querySelectorAll('.lo-note-all').forEach((s) => { s.hidden = on; });
+  document.querySelectorAll('.lo-note-one').forEach((s) => { s.hidden = !on; });
+});
+PMC.memoDraw('lodet', (el, p) => [PMC.loRows(), PMC.loStatus(), PMC.contact(), p.lsel, p.m1, p.m2], (tb) => {
+  PMC.loSrc(tb); let rows = PMC.loRows(); tb.replaceChildren();
+  if (!rows) { loEmpty(tb, 13, PMC.loStatus() === 'error' ? 'Không tải được dữ liệu. Tải lại trang để thử lại.' : 'Đang tải dữ liệu 2022–2026, vui lòng chờ vài giây…'); return; }
+  const p = PMC.prm(); if (p.lsel) rows = rows.filter((r) => r.mst === p.lsel);
+  if (!rows.length) { loEmpty(tb, 13, 'Không có dòng nào.'); return; }
+  const ct = PMC.contact();
+  rows = rows.slice().sort((a, b) => b.ngay.localeCompare(a.ngay) || (b.tan || 0) - (a.tan || 0)).slice(0, 500);
+  const frag = document.createDocumentFragment();
+  rows.forEach((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = String(r.id); tr.dataset.source = 'lo_' + r.thang.slice(0, 4);
+    loTd(tr, PMC.mmyy(r.thang), 'mono nw'); loTd(tr, r.ngay, 'mono nw'); loTd(tr, (ct.get(r.mst) || {}).ten || r.mst, 'wrap');
+    loTd(tr, r.tp, 'mono'); loTd(tr, r.day == null ? '—' : PMC.fmt('n2', r.day), 'r'); loTd(tr, r.qc, 'mono');
+    loTd(tr, r.tan == null ? '—' : PMC.fmt('n2', r.tan), 'r'); loTd(tr, r.sl_khac, 'mono'); loTd(tr, PMC.fmt('n2', r.gia), 'r'); loTd(tr, PMC.fmt('n0', r.tk), 'r');
+    loTd(tr, r.ncc, 'wrap'); loTd(tr, r.xx);
+    const tl = document.createElement('td'); const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = r.lh || '—'; tl.appendChild(tg); tr.appendChild(tl);
+    frag.appendChild(tr);
+  });
+  PMC.paged(tb, frag);
+});
+</script>
+
+<script>
+/* Donut */
+PMC.memoDraw('donut', (el, p) => [...PMC.sig(el.dataset.source), el.dataset.filter === 'nam' ? p.nam : PMC.keyFor(el.dataset.filter), el.clientWidth], (el) => {
+  const ds = el.dataset.source, mode = el.dataset.filter, p = PMC.prm();
+  let rows = PMC.rows(ds);
+  el.replaceChildren();
+  if (!rows) { if (PMC.status(ds) === 'error') PMC.fail(el); return; }
+  rows = mode === 'nam' ? PMC.pick(ds, p.nam, 'nam') : PMC.pick(ds, PMC.keyFor(mode));
+  const lab = el.dataset.label, val = el.dataset.val;
+  let items = rows.map((r) => ({label: r[lab], value: r[val] || 0})).filter((d) => d.value > 0).sort((a, b) => b.value - a.value);
+  const top = +(el.dataset.top || 0);
+  if (top && items.length > top) { const rest = items.slice(top - 1); items = items.slice(0, top - 1); items.push({label: 'Khác', value: d3.sum(rest, (d) => d.value)}); }
+  if (!items.length) { const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Không có dòng nào cho lựa chọn này.'; el.appendChild(n); return; }
+  const total = d3.sum(items, (d) => d.value); const pal = PMC.pal();
+  const size = Math.max(130, Math.min(176, el.clientWidth * 0.48)); const R = size / 2;
+  const svg = d3.select(el).append('svg').attr('width', size).attr('height', size).attr('viewBox', `0 0 ${size} ${size}`).attr('role', 'img');
+  const g = svg.append('g').attr('transform', `translate(${R},${R})`);
+  const arc = d3.arc().innerRadius(R * 0.62).outerRadius(R - 2).padAngle(0.012).cornerRadius(2);
+  const tip = PMC.tip(el);
+  g.selectAll('path').data(d3.pie().sort(null).value((d) => d.value)(items)).join('path')
+    .attr('d', arc).attr('fill', (d, i) => pal[i % pal.length])
+    .on('mousemove', (ev, d) => PMC.showTip(el, tip, ev, [d.data.label, PMC.fmt('usd', d.data.value) + ' · ' + PMC.fmt('pct', d.data.value / total)]))
+    .on('mouseleave', () => PMC.hideTip(tip));
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '-0.1em').attr('fill', '#fff').style('font-family', 'var(--f-display)').style('font-weight', 600).style('font-size', '15px').text(PMC.fmt('usd', total));
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '1.3em').attr('fill', 'var(--color-fg-muted)').style('font-size', '11px').text('tổng giá trị');
+  const leg = document.createElement('div'); leg.className = 'pmc-leg';
+  items.forEach((d, i) => { const row = document.createElement('div'); const sw = document.createElement('i'); sw.style.background = pal[i % pal.length];
+    const s = document.createElement('span'); s.textContent = d.label; s.title = d.label; const e = document.createElement('em'); e.textContent = PMC.fmt('pct', d.value / total); row.append(sw, s, e); leg.appendChild(row); });
+  el.appendChild(leg);
+});
+</script>
+
+<script>
+/* Combo: monthly tonnes (bars) + price (line) */
+PMC.memoDraw('combo', (el, p) => [...PMC.sig(el.dataset.source), el.dataset.filter === 'dn' ? p.dn + '|' + p.dky : PMC.keyFor('mac') + '|' + p.ky, el.clientWidth], (el) => {
+  const ds = el.dataset.source, mode = el.dataset.filter, p = PMC.prm();
+  let rows = PMC.rows(ds);
+  el.replaceChildren();
+  if (!rows) { if (PMC.status(ds) === 'error') PMC.fail(el); return; }
+  const k = mode === 'dn' ? p.dn : PMC.keyFor('mac');
+  const ky = mode === 'dn' ? p.dky : p.ky;
+  const [a, b] = PMC.range(ky); const months = PMC.months(a, b);
+  const by = new Map(PMC.pick(ds, k).map((r) => [r.thang, r]));
+  const data = months.map((m) => ({m, r: by.get(m), miss: PMC.missing.includes(m)}));
+  if (!data.some((d) => d.r)) { const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Không có lô nhập nào trong kỳ này.'; el.appendChild(n); return; }
+  const W = Math.max(280, el.clientWidth), H = 260;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const yMax = d3.max(data, (d) => d.r ? d.r.tan : 0) || 1;
+  const pMax = d3.max(data, (d) => d.r && d.r.gia_tb ? d.r.gia_tb : 0) || 1;
+  const yL = d3.scaleLinear([0, yMax], [0, 1]).nice(); const yR = d3.scaleLinear([0, pMax * 1.15], [0, 1]).nice();
+  const tmp = svg.append('text').style('font-size', '11px').text(PMC.fmt('n0', yL.domain()[1]));
+  const ml = Math.ceil(tmp.node().getComputedTextLength()) + 12; tmp.text(PMC.fmt('n2', yR.domain()[1]));
+  const mr = Math.ceil(tmp.node().getComputedTextLength()) + 12; tmp.remove();
+  const m = {t: 10, r: mr, b: 26, l: ml};
+  const x = d3.scaleBand(months, [m.l, W - m.r]).paddingInner(0.25).paddingOuter(0.1);
+  yL.range([H - m.b, m.t]); yR.range([H - m.b, m.t]);
+  const gridC = 'var(--cds-chart-grid)';
+  svg.append('g').selectAll('line').data(yL.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => yL(d)).attr('y2', (d) => yL(d)).attr('stroke', gridC);
+  const axL = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yL).ticks(4).tickSize(0).tickFormat((v) => PMC.fmt('n0', v))).attr('font-size', null).attr('font-family', null);
+  const axR = svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yR).ticks(4).tickSize(0).tickFormat((v) => PMC.fmt('n2', v))).attr('font-size', null).attr('font-family', null);
+  [axL, axR].forEach((g) => { g.select('.domain').remove(); g.selectAll('text').attr('fill', 'var(--color-fg-muted)').style('font-size', '11px'); });
+  axL.selectAll('text').attr('dx', '-4'); axR.selectAll('text').attr('dx', '4');
+  const step = Math.max(1, Math.ceil(months.length * 46 / (W - m.l - m.r)));
+  const axB = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSize(0).tickValues(months.filter((_, i) => i % step === 0)).tickFormat((v) => v.slice(5) + '/' + v.slice(2, 4))).attr('font-size', null).attr('font-family', null);
+  axB.select('.domain').attr('stroke', 'var(--cds-chart-axis)'); axB.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('dy', '1.1em').style('font-size', '11px');
+  const defs = svg.append('defs'); const pid = 'hatch-' + Math.random().toString(36).slice(2, 8);
+  defs.append('pattern').attr('id', pid).attr('width', 5).attr('height', 5).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
+    .append('rect').attr('width', 2).attr('height', 5).attr('fill', 'var(--pmc-steel)');
+  svg.append('g').selectAll('rect').data(data.filter((d) => d.miss)).join('rect').attr('x', (d) => x(d.m)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', `url(#${pid})`).attr('opacity', 0.45);
+  svg.append('g').selectAll('rect').data(data.filter((d) => d.r)).join('rect').attr('x', (d) => x(d.m)).attr('width', x.bandwidth())
+    .attr('y', (d) => yL(d.r.tan)).attr('height', (d) => Math.max(0, H - m.b - yL(d.r.tan))).attr('rx', Math.min(3, x.bandwidth() / 2)).attr('fill', 'var(--pmc-bar)');
+  const pts = data.filter((d) => d.r && d.r.gia_tb);
+  const line = d3.line().defined((d) => d.r && d.r.gia_tb && !d.miss).x((d) => x(d.m) + x.bandwidth() / 2).y((d) => yR(d.r.gia_tb));
+  svg.append('path').datum(data).attr('d', line).attr('fill', 'none').attr('stroke', 'var(--pmc-line)').attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d.m) + x.bandwidth() / 2).attr('cy', (d) => yR(d.r.gia_tb)).attr('r', 2.5).attr('fill', 'var(--pmc-line)');
+  const tip = PMC.tip(el);
+  svg.append('g').selectAll('rect').data(data).join('rect').attr('x', (d) => x(d.m) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+    .on('mousemove', (ev, d) => PMC.showTip(el, tip, ev, d.miss ? ['Tháng ' + d.m.slice(5) + '/' + d.m.slice(0, 4), 'Không có dữ liệu'] : !d.r ? ['Tháng ' + d.m.slice(5) + '/' + d.m.slice(0, 4), 'Không nhập'] :
+      ['Tháng ' + d.m.slice(5) + '/' + d.m.slice(0, 4), PMC.fmt('n1', d.r.tan) + ' tấn', PMC.fmt('usd', d.r.usd), 'Giá ' + PMC.fmt('n2', d.r.gia_tb) + ' USD/kg', (d.r.so_dn != null ? d.r.so_dn + ' DN' : d.r.so_to_khai + ' tờ khai')]))
+    .on('mouseleave', () => PMC.hideTip(tip));
+});
+</script>
+
+<script>
+/* Stacked monthly market chart */
+PMC.memoDraw('stack', (el) => [...PMC.sig('tt_theo_thang'), el.clientWidth], (el) => {
+  const rows = PMC.rows('tt_theo_thang');
+  el.replaceChildren();
+  if (!rows) { if (PMC.status('tt_theo_thang') === 'error') PMC.fail(el); return; }
+  const months = PMC.months(PMC.first, PMC.last);
+  const groups = ['Kinh doanh','DN chế xuất','Gia công','Tạo TSCĐ','SX xuất khẩu','Khác'];
+  const by = d3.rollup(rows, (v) => v[0].tan, (r) => r.thang, (r) => r.loai_hinh);
+  const table = months.map((m) => { const o = {m, miss: PMC.missing.includes(m)}; groups.forEach((g) => { o[g] = (by.get(m) && by.get(m).get(g)) || 0; }); return o; });
+  const series = d3.stack().keys(groups)(table);
+  const W = Math.max(280, el.clientWidth), H = 280; const pal = PMC.pal();
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const yMax = d3.max(table, (d) => d3.sum(groups, (g) => d[g])) || 1;
+  const y = d3.scaleLinear([0, yMax], [0, 1]).nice();
+  const tmp = svg.append('text').style('font-size', '11px').text(PMC.fmt('n0', y.domain()[1])); const ml = Math.ceil(tmp.node().getComputedTextLength()) + 12; tmp.remove();
+  const m = {t: 10, r: 8, b: 26, l: ml};
+  const x = d3.scaleBand(months, [m.l, W - m.r]).paddingInner(0.2); y.range([H - m.b, m.t]);
+  svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).attr('stroke', 'var(--cds-chart-grid)');
+  const axL = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0).tickFormat((v) => PMC.fmt('n0', v))).attr('font-size', null).attr('font-family', null);
+  axL.select('.domain').remove(); axL.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('dx', '-4').style('font-size', '11px');
+  const yrs = months.filter((v) => v.endsWith('-01'));
+  const axB = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSize(0).tickValues(yrs).tickFormat((v) => v.slice(0, 4))).attr('font-size', null).attr('font-family', null);
+  axB.select('.domain').attr('stroke', 'var(--cds-chart-axis)'); axB.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('dy', '1.1em').attr('text-anchor', 'start').style('font-size', '11px');
+  const pid = 'hatch-' + Math.random().toString(36).slice(2, 8);
+  svg.append('defs').append('pattern').attr('id', pid).attr('width', 5).attr('height', 5).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)').append('rect').attr('width', 2).attr('height', 5).attr('fill', 'var(--pmc-steel)');
+  svg.append('g').selectAll('rect').data(table.filter((d) => d.miss)).join('rect').attr('x', (d) => x(d.m)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', `url(#${pid})`).attr('opacity', 0.45);
+  svg.append('g').selectAll('g').data(series).join('g').attr('fill', (s, i) => pal[i % pal.length])
+    .selectAll('rect').data((s) => s).join('rect').attr('x', (d) => x(d.data.m)).attr('width', x.bandwidth()).attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])));
+  const tip = PMC.tip(el);
+  svg.append('g').selectAll('rect').data(table).join('rect').attr('x', (d) => x(d.m)).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+    .on('mousemove', (ev, d) => PMC.showTip(el, tip, ev, d.miss ? ['Tháng ' + d.m.slice(5) + '/' + d.m.slice(0, 4), 'Không có dữ liệu'] : ['Tháng ' + d.m.slice(5) + '/' + d.m.slice(0, 4), 'Tổng ' + PMC.fmt('n0', d3.sum(groups, (g) => d[g])) + ' tấn', ...groups.filter((g) => d[g] > 0).map((g) => g + ': ' + PMC.fmt('n0', d[g]) + ' t')]))
+    .on('mouseleave', () => PMC.hideTip(tip));
+  const lg = document.createElement('div'); lg.className = 'legrow';
+  groups.forEach((g, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.style.background = pal[i % pal.length]; s.append(sw, g); lg.appendChild(s); });
+  const ms = document.createElement('span'); ms.className = 'pmc-miss'; ms.append(document.createElement('i'), 'Thiếu dữ liệu'); lg.appendChild(ms);
+  el.appendChild(lg);
+});
+</script>
+
+</div>
+<script>if (!window.d3) document.getElementById('dash-root').insertAdjacentHTML('afterbegin', '<p style="color:#FF6B6B;font-family:sans-serif">Không tải được thư viện biểu đồ (cdn.jsdelivr.net). Kiểm tra mạng rồi tải lại trang.</p>');</script>
+</body>
+</html>
