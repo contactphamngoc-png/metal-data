@@ -8,9 +8,8 @@ Trang tra cứu nhập khẩu nhôm tấm, lá, dải, cuộn (HS 7606) vào Vi�
 |---|---|
 | Tìm hàng theo tháng | Lọc theo mác, temper, độ dày, khoảng tháng: doanh nghiệp nào đã nhập |
 | Tra cứu theo mác | Khối lượng, giá, độ dày, xuất xứ, nhà cung cấp, lô gần nhất |
-| Hồ sơ doanh nghiệp | 250 doanh nghiệp nhập kinh doanh lớn nhất |
+| Hồ sơ doanh nghiệp | Hơn 3.400 doanh nghiệp, lọc theo loại hình nhập, tìm theo tên hoặc mã số thuế |
 | Toàn thị trường | Theo năm, tháng, loại hình, mác, xuất xứ |
-| Cách đọc số liệu | Cách tính và giới hạn |
 
 ## Giới hạn
 
@@ -22,10 +21,6 @@ Trang tra cứu nhập khẩu nhôm tấm, lá, dải, cuộn (HS 7606) vào Vi�
 
 ## Cấu trúc
 
-```
-index.html     giao diện
-app/dash.js    nạp dữ liệu, bộ lọc
-data/*.js      27 bộ dữ liệu đã tổng hợp
-```
+Mọi file nằm ở gốc: `index.html` là giao diện, các file `.js` là dữ liệu đã tổng hợp.
 
-Biểu đồ dùng [D3 7.9.0](https://d3js.org) tải từ jsDelivr; phông chữ từ Google Fonts. Mở `index.html` trên máy cũng chạy được (cần mạng cho hai thư viện này).
+Biểu đồ dùng [D3 7.9.0](https://d3js.org) tải từ jsDelivr; phông chữ từ Google Fonts.
