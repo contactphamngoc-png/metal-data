@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PMC VN · Metal - Data · Nhập khẩu nhôm HS 7606, 2022–2026</title>
-<meta name="description" content="Tra cứu nhập khẩu nhôm tấm, lá, cuộn (HS 7606) vào Việt Nam 2022–09/2026 theo mác, doanh nghiệp và thị trường.">
+<meta name="description" content="Tra cứu nhập khẩu nhôm tấm, lá, cuộn (HS 7606) vào Việt Nam 2022–10/2026 theo mác, doanh nghiệp và thị trường.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2300298C'/><rect y='52' width='40' height='5' fill='%23F2B632'/><rect x='40' y='52' width='24' height='5' fill='%23E5383B'/><text x='32' y='39' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='%23fff'>PMC</text></svg>">
 <style>
 :root{--cds-radius:8px;--cds-gap-sm:.6rem;--cds-gap-md:1rem;--cds-gap-lg:1.4rem;--cds-pad-xs:.3rem;--cds-pad-sm:.55rem;--cds-pad-md:.9rem;--cds-pad-lg:1.2rem;
@@ -344,7 +344,7 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
   <!-- ===================== TAB 0: TÌM HÀNG THEO THÁNG ===================== -->
   <section class="pmc-sec" id="lo" hidden data-tab="lo">
     <div class="pmc-card" id="lo-loc"><h3>Khách hỏi hàng gì</h3>
-      <p class="note">Chọn mác, temper, độ dày và khoảng tháng. Danh sách bên dưới là các DN đã nhập đúng loại đó trong khoảng tháng chọn, xếp theo lần nhập gần nhất. Dữ liệu có tới tháng 09/2026, thiếu T5/2025 và T5–T6/2026. Chỉ gồm dòng hàng đọc được mác trong mô tả (khoảng một nửa số dòng), nên một số lô thật có thể không hiện. Để trống ô độ dày nếu muốn xem mọi độ dày.</p>
+      <p class="note">Chọn mác, temper, độ dày và khoảng tháng. Danh sách bên dưới là các DN đã nhập đúng loại đó trong khoảng tháng chọn, xếp theo lần nhập gần nhất. Dữ liệu có tới tháng 10/2026, thiếu T5/2025 và T5–T6/2026. Chỉ gồm dòng hàng đọc được mác trong mô tả (khoảng một nửa số dòng), nên một số lô thật có thể không hiện. Để trống ô độ dày nếu muốn xem mọi độ dày.</p>
       <div class="pmc-filters">
         <div class="pmc-field"><label for="f-lm">Mác</label><select id="f-lm" data-draw="sellm" data-source="lo_2026"></select></div>
         <div class="pmc-field"><label for="f-tp">Temper</label><select id="f-tp" data-draw="seltp" data-source="lo_2026"></select></div>
@@ -401,8 +401,8 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
         <select id="f-mac" data-draw="selmac" data-source="mac_tong_hop" aria-label="Mác nhôm"></select></div>
       <div class="pmc-field"><label for="f-ky">Kỳ</label>
         <select id="f-ky" class="ctl-ky" data-param="ky">
-          <option value="12T">12 tháng gần nhất (10/2025 – 09/2026)</option>
-          <option value="2026">Năm 2026 (T1–T9)</option>
+          <option value="12T">12 tháng gần nhất (11/2025 – 10/2026)</option>
+          <option value="2026">Năm 2026 (T1–T10)</option>
           <option value="2025">Năm 2025</option>
           <option value="2024">Năm 2024</option>
           <option value="2023">Năm 2023</option>
@@ -476,7 +476,7 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
 
     <div class="pmc-grid">
       <div class="pmc-card" id="mac-top-dn"><h3>Doanh nghiệp nhập nhiều nhất</h3>
-        <p class="note">25 DN lớn nhất theo giá trị. Bấm vào một dòng để mở hồ sơ DN. Hồ sơ chi tiết có cho 250 DN nhập kinh doanh lớn nhất và PMC.</p>
+        <p class="note">25 DN lớn nhất theo giá trị. Bấm vào một dòng để mở hồ sơ DN.</p>
         <div class="pmc-tbox"><table data-source="mac_doanh_nghiep" data-row-key="key,mst">
           <thead><tr><th data-field="ten">Doanh nghiệp</th><th data-field="tan" class="r">Tấn</th><th data-field="usd" class="r">Giá trị</th><th data-field="gia" class="r">USD/kg</th><th data-field="so_to_khai" class="r">Tờ khai</th><th data-field="lan_cuoi">Lần cuối</th><th data-field="lh_chinh">Loại hình</th></tr></thead>
           <tbody data-draw="tbl" data-ds="mac_doanh_nghiep" data-filter="mac3" data-keys="key,mst" data-cols="ten:wrap,tan:n1:bar,usd:usd,gia:n2,so_to_khai:n0,lan_cuoi:mono,lh_chinh:tag" data-click="dn"></tbody>
@@ -504,7 +504,7 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
   <!-- ===================== TAB 2: DOANH NGHIỆP ===================== -->
   <section class="pmc-sec" id="dn" hidden data-tab="dn">
     <div class="pmc-card" id="dn-xep-hang"><h3>Danh sách doanh nghiệp nhập khẩu nhôm</h3>
-      <p class="note">Mọi doanh nghiệp có tờ khai HS 7606 trong data 2022–2026, trừ đơn vị quốc phòng. Lọc theo loại hình đã từng nhập; khi gõ tìm thì ra mọi loại hình. Tấn, giá trị là tổng mọi loại hình của doanh nghiệp. Tăng trưởng so sánh cùng 7 tháng có dữ liệu (T1–T4, T7–T9) năm 2026 với 2025. Bấm vào một dòng để xem hồ sơ.</p>
+      <p class="note">Mọi doanh nghiệp có tờ khai HS 7606 trong data 2022–2026, trừ đơn vị quốc phòng. Lọc theo loại hình đã từng nhập; khi gõ tìm thì ra mọi loại hình. Tấn, giá trị là tổng mọi loại hình của doanh nghiệp. Tăng trưởng so sánh cùng 8 tháng có dữ liệu (T1–T4, T7–T10) năm 2026 với 2025. Bấm vào một dòng để xem hồ sơ.</p>
       <div class="pmc-filters"><div class="pmc-field"><label for="f-dq">Tìm doanh nghiệp</label><input id="f-dq" type="search" data-param="dq" placeholder="Tên, MST, mác, nhà cung cấp" autocomplete="off"></div><div class="pmc-field"><label for="f-dlh">Loại hình nhập</label><select id="f-dlh" data-param="dlh"><option value="Kinh doanh">Kinh doanh</option><option value="DN chế xuất">DN chế xuất</option><option value="Gia công">Gia công</option><option value="SX xuất khẩu">Sản xuất xuất khẩu</option><option value="Tạo TSCĐ">Tạo tài sản cố định</option><option value="Khác">Khác</option><option value="Tất cả">Tất cả loại hình</option></select></div></div>
       <p class="note" aria-live="polite">Đang hiện <b data-draw="dncount" data-source="dn_danh_sach">—</b> doanh nghiệp.</p>
       <div class="pmc-tbox"><table data-source="dn_danh_sach" data-row-key="mst" id="dn-list">
@@ -532,8 +532,8 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
         <select id="f-dn" class="pmc-wide" data-draw="seldn" data-source="dn_danh_sach" aria-label="Doanh nghiệp"></select></div>
       <div class="pmc-field"><label for="f-dky">Kỳ</label>
         <select id="f-dky" data-param="dky">
-          <option value="12T">12 tháng gần nhất (10/2025 – 09/2026)</option>
-          <option value="2026">Năm 2026 (T1–T9)</option>
+          <option value="12T">12 tháng gần nhất (11/2025 – 10/2026)</option>
+          <option value="2026">Năm 2026 (T1–T10)</option>
           <option value="2025">Năm 2025</option>
           <option value="2024">Năm 2024</option>
           <option value="2023">Năm 2023</option>
@@ -614,7 +614,7 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
       <div class="pmc-chart" data-draw="stack" data-source="tt_theo_thang"></div>
     </div>
     <div class="pmc-filters"><div class="pmc-field"><label for="f-nam">Năm cho hai biểu đồ dưới</label>
-      <select id="f-nam" data-param="nam"><option value="2026">2026 (T1–T9)</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select></div></div>
+      <select id="f-nam" data-param="nam"><option value="2026">2026 (T1–T10)</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select></div></div>
     <div class="pmc-grid">
       <div class="pmc-card" id="tt-pie-mac"><h3>Cơ cấu mác</h3><p class="note">Theo giá trị USD. "Chưa rõ" là dòng không tách được mác từ mô tả.</p>
         <div class="pmc-donut" data-draw="donut" data-source="tt_mac_theo_nam" data-filter="nam" data-label="mac" data-val="usd" data-top="8"></div></div>
@@ -629,7 +629,7 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
 (function(){
   const P = window.PMC = {};
   P.missing = ['2025-05','2026-05','2026-06'];
-  P.first = '2022-01'; P.last = '2026-09';
+  P.first = '2022-01'; P.last = '2026-10';
   P.enc = (v) => String(v).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D');
   P.kenc = (v) => encodeURIComponent(String(v));
   const f0=d3.format(',.0f'), f1=d3.format(',.1f'), f2=d3.format(',.2f'), fp=d3.format('.1%');
@@ -685,13 +685,13 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
   P.months = (a, b) => { const out = []; let [y, m] = a.split('-').map(Number); const [yb, mb] = b.split('-').map(Number);
     while (y < yb || (y === yb && m <= mb)) { out.push(y + '-' + String(m).padStart(2,'0')); m++; if (m > 12) { m = 1; y++; } } return out; };
   P.range = (ky) => {
-    if (ky === '12T') return ['2025-10','2026-09'];
+    if (ky === '12T') return ['2025-11','2026-10'];
     if (ky === 'Tất cả' || !ky) return [P.first, P.last];
-    if (ky === '2026') return ['2026-01','2026-09'];
+    if (ky === '2026') return ['2026-01','2026-10'];
     return [ky + '-01', ky + '-12'];
   };
   P.prm = () => { const p = dash.params(); return {
-    tab: p.tab || 'mac', mac: p.mac || '6061', ky: p.ky || '12T', lh: p.lh || 'Tất cả', sz: p.sz || 'Tất cả', lm: p.lm || '3003', tp: p.tp || 'Tất cả', d1: p.d1 || '', d2: p.d2 || '', m1: p.m1 || '2026-08', m2: p.m2 || '2026-09', llh: p.llh || 'Tất cả', lsel: p.lsel || '', q: p.q || '',
+    tab: p.tab || 'mac', mac: p.mac || '6061', ky: p.ky || '12T', lh: p.lh || 'Tất cả', sz: p.sz || 'Tất cả', lm: p.lm || '3003', tp: p.tp || 'Tất cả', d1: p.d1 || '', d2: p.d2 || '', m1: p.m1 || '2026-09', m2: p.m2 || '2026-10', llh: p.llh || 'Tất cả', lsel: p.lsel || '', q: p.q || '',
     dn: p.dn || '3700696204', dky: p.dky || '12T', dq: p.dq || '', dlh: p.dlh || 'Kinh doanh', ds: p.ds || 'usd_12t', dd: p.dd || 'desc', nam: p.nam || '2025' }; };
   P.keyFor = (mode) => { const p = P.prm();
     if (mode === 'mac3') return p.mac + '|' + p.ky + '|' + p.lh;

@@ -1,6 +1,6 @@
 # Metal - Data
 
-Trang tra cứu nhập khẩu nhôm tấm, lá, dải, cuộn (HS 7606) vào Việt Nam, 01/2022 – 09/2026. Trang tĩnh, chạy thẳng trên GitHub Pages, không cần máy chủ.
+Trang tra cứu nhập khẩu nhôm tấm, lá, dải, cuộn (HS 7606) vào Việt Nam, 01/2022 – 10/2026. Trang tĩnh, chạy thẳng trên GitHub Pages, không cần máy chủ.
 
 ## Có gì
 
