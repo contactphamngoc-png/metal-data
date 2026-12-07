@@ -505,7 +505,7 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
   <section class="pmc-sec" id="dn" hidden data-tab="dn">
     <div class="pmc-card" id="dn-xep-hang"><h3>Danh sách doanh nghiệp nhập khẩu nhôm</h3>
       <p class="note">Mọi doanh nghiệp có tờ khai HS 7606 trong data 2022–2026, trừ đơn vị quốc phòng. Lọc theo loại hình đã từng nhập; khi gõ tìm thì ra mọi loại hình. Tấn, giá trị là tổng mọi loại hình của doanh nghiệp. Tăng trưởng so sánh cùng 8 tháng có dữ liệu (T1–T4, T7–T10) năm 2026 với 2025. Bấm vào một dòng để xem hồ sơ.</p>
-      <div class="pmc-filters"><div class="pmc-field"><label for="f-dq">Tìm doanh nghiệp</label><input id="f-dq" type="search" data-param="dq" placeholder="Tên, MST, mác, nhà cung cấp" autocomplete="off"></div><div class="pmc-field"><label for="f-dlh">Loại hình nhập</label><select id="f-dlh" data-param="dlh"><option value="Kinh doanh">Kinh doanh</option><option value="DN chế xuất">DN chế xuất</option><option value="Gia công">Gia công</option><option value="SX xuất khẩu">Sản xuất xuất khẩu</option><option value="Tạo TSCĐ">Tạo tài sản cố định</option><option value="Khác">Khác</option><option value="Tất cả">Tất cả loại hình</option></select></div></div>
+      <div class="pmc-filters"><div class="pmc-field"><label for="f-dq">Tìm doanh nghiệp</label><input id="f-dq" type="search" data-param="dq" placeholder="Tên, MST, mác, nhà cung cấp" autocomplete="off"></div><div class="pmc-field"><label for="f-dlh">Loại hình nhập</label><select id="f-dlh" data-param="dlh"><option value="Kinh doanh">Kinh doanh</option><option value="DN chế xuất">DN chế xuất</option><option value="Gia công">Gia công</option><option value="SX xuất khẩu">Sản xuất xuất khẩu</option><option value="Tạo TSCĐ">Tạo tài sản cố định</option><option value="Khác">Khác</option><option value="Tất cả">Tất cả loại hình</option></select></div><div class="pmc-field"><label for="f-ddv">Cách khai (12 tháng)</label><select id="f-ddv" data-param="ddv"><option value="Tất cả">Tất cả</option><option value="khac">Chủ yếu không theo kg</option><option value="kg">Chủ yếu theo kg</option></select></div></div>
       <p class="note" aria-live="polite">Đang hiện <b data-draw="dncount" data-source="dn_danh_sach">—</b> doanh nghiệp.</p>
       <div class="pmc-tbox"><table data-source="dn_danh_sach" data-row-key="mst" id="dn-list">
         <thead><tr>
@@ -543,6 +543,7 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
     </div>
     <div class="pmc-prof" id="dn-ho-so"><h2 data-draw="dnname" data-source="dn_danh_sach" data-field="ten">—</h2><span class="mst">MST <b data-draw="dnname" data-source="dn_danh_sach" data-field="mst">—</b></span><span class="mst">Tỉnh <b data-draw="dnname" data-source="dn_danh_sach" data-field="tinh">—</b></span></div>
     <div class="pmc-prof"><span class="mst">Loại hình chính: <b data-draw="dnname" data-source="dn_danh_sach" data-field="lh_chinh">—</b></span><span class="mst">Điều kiện giá hay dùng: <b data-draw="dnname" data-source="dn_danh_sach" data-field="dk_gia_chinh">—</b></span><span class="mst">Cảng xếp chính: <b data-draw="dnname" data-source="dn_danh_sach" data-field="cang_xep_chinh">—</b></span><span class="mst">Cảng dỡ chính: <b data-draw="dnname" data-source="dn_danh_sach" data-field="cang_do_chinh">—</b></span></div>
+    <div data-draw="dndv" data-source="dn_dv_0" style="display:none"></div>
 
     <div class="pmc-group">
       <div class="pmc-eyebrow">Tổng trong kỳ</div>
@@ -677,7 +678,8 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
   P.dnShown = () => {
     const l = P.dnList(); if (!l) return null;
     const p = P.prm(), q = p.dq.trim().toLowerCase();
-    return P.cached('dnShown', [l, q, q ? '' : p.dlh], () => q ? l.filter((r) => [r.ten, r.mst, r.mac_chinh, r.ncc_chinh, r.tinh].join(' ').toLowerCase().includes(q)) : l.filter((r) => P.dnHas(r, p.dlh)));
+    const dv = (r) => p.ddv === 'Tất cả' || (r.usd_12t > 0 && ((r.gia_12t || 0) * (r.tan_12t || 0) * 1000 < 0.5 * r.usd_12t) === (p.ddv === 'khac'));
+    return P.cached('dnShown', [l, q, q ? '' : p.dlh, p.ddv], () => (q ? l.filter((r) => [r.ten, r.mst, r.mac_chinh, r.ncc_chinh, r.tinh].join(' ').toLowerCase().includes(q)) : l.filter((r) => P.dnHas(r, p.dlh))).filter(dv));
   };
   P.vi = new Intl.Collator('vi').compare;
   P.css = (n) => getComputedStyle(document.getElementById('pmc') || document.body).getPropertyValue('--' + n).trim();
@@ -692,7 +694,7 @@ body{margin:0;padding:clamp(0px,1.5vw,20px)}
   };
   P.prm = () => { const p = dash.params(); return {
     tab: p.tab || 'mac', mac: p.mac || '6061', ky: p.ky || '12T', lh: p.lh || 'Tất cả', sz: p.sz || 'Tất cả', lm: p.lm || '3003', tp: p.tp || 'Tất cả', d1: p.d1 || '', d2: p.d2 || '', m1: p.m1 || '2026-09', m2: p.m2 || '2026-10', llh: p.llh || 'Tất cả', lsel: p.lsel || '', q: p.q || '',
-    dn: p.dn || '3700696204', dky: p.dky || '12T', dq: p.dq || '', dlh: p.dlh || 'Kinh doanh', ds: p.ds || 'usd_12t', dd: p.dd || 'desc', nam: p.nam || '2025' }; };
+    dn: p.dn || '3700696204', dky: p.dky || '12T', dq: p.dq || '', dlh: p.dlh || 'Kinh doanh', ddv: p.ddv || 'Tất cả', ds: p.ds || 'usd_12t', dd: p.dd || 'desc', nam: p.nam || '2025' }; };
   P.keyFor = (mode) => { const p = P.prm();
     if (mode === 'mac3') return p.mac + '|' + p.ky + '|' + p.lh;
     if (mode === 'mac2') return p.mac + '|' + p.ky;
@@ -905,6 +907,23 @@ function pmcKpi(el, ds, key) {
 }
 PMC.memoDraw('kmac', () => [...PMC.sig('mac_tong_hop'), PMC.keyFor('mac3')], (el) => pmcKpi(el, 'mac_tong_hop', PMC.keyFor('mac3')));
 PMC.memoDraw('kdn', (el, p) => [...PMC.sig(PMC.dnDs('dn_tong_hop', p.dn)), PMC.keyFor('dn')], (el) => pmcKpi(el, PMC.dnDs('dn_tong_hop', PMC.prm().dn), PMC.keyFor('dn')));
+/* Hàng khai không theo cân nặng: số lượng theo đúng đơn vị trên tờ khai; chỉ tải file của DN đang xem */
+PMC.memoDraw('dndv', (el, p) => [...PMC.sig('dn_dv_' + PMC.shard(p.dn)), PMC.keyFor('dn')], (el) => {
+  const ds = 'dn_dv_' + PMC.shard(PMC.prm().dn);
+  const rows = PMC.rows(ds) ? PMC.pick(ds, PMC.keyFor('dn')) : [];
+  el.style.display = rows.length ? '' : 'none';
+  el.replaceChildren(); if (!rows.length) return;
+  const mk = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; to.appendChild(e); return e; };
+  const card = mk('div', 'pmc-card', null, el);
+  mk('h3', '', 'Hàng khai theo đơn vị khác (không theo kg)', card);
+  const table = mk('table', '', null, mk('div', 'pmc-tbox', null, card));
+  const head = mk('tr', '', null, mk('thead', '', null, table));
+  [['Đơn vị'], ['Số lượng', 'r'], ['Giá trị', 'r'], ['USD/đơn vị', 'r'], ['Dòng hàng', 'r'], ['Lần cuối'], ['Nhà cung cấp chính'], ['Mô tả hàng tiêu biểu']].forEach(([t, c]) => mk('th', c || '', t, head));
+  const body = mk('tbody', '', null, table);
+  rows.forEach((r) => { const tr = mk('tr', '', null, body);
+    mk('td', '', r.don_vi, tr); mk('td', 'r', PMC.fmt('n0', r.sl), tr); mk('td', 'r', PMC.fmt('usd', r.usd), tr); mk('td', 'r', r.gia_dv == null ? '—' : PMC.fmt('n2', r.gia_dv), tr);
+    mk('td', 'r', PMC.fmt('n0', r.so_dong), tr); mk('td', 'mono', r.lan_cuoi, tr); mk('td', 'wrap', r.ncc || '—', tr); mk('td', 'wrap', r.mo_ta || '—', tr); });
+});
 PMC.memoDraw('dnname', (el, p) => [PMC.dnList(), p.dn], (el) => {
   const m = PMC.prm().dn; const r = PMC.dnOne(m);
   el.dataset.where = 'mst=' + PMC.enc(m);
